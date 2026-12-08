@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://getsupermax.github.io/sitemap.xml
