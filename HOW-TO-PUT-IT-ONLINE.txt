@@ -1,0 +1,33 @@
+PUT THE SUPERMAX WEBSITE ONLINE FOR FREE (GitHub Pages)
+=======================================================
+Your address will be:  https://getsupermax.github.io/
+
+1. Make a free organization so your own username stays hidden:
+   go to https://github.com/organizations/plan , pick Free,
+   Organization name: getsupermax , contact email: yours, "My personal account", Next.
+   (If getsupermax is taken, pick another name and tell Claude so the site links are changed.)
+2. Go to https://github.com/new , set Owner to getsupermax (not your own name),
+   Repository name:  getsupermax.github.io   (exactly this), Public, press Create.
+3. On the new repo page click "uploading an existing file".
+4. Unzip supermax-website.zip first. Drag in everything from it: index.html, robots.txt, sitemap.xml and the img folder.
+   (You can leave this txt file out.) Press "Commit changes".
+5. Wait 1-2 minutes, then open https://getsupermax.github.io/
+   Not showing? Repo > Settings > Pages > Source: "Deploy from a branch", branch main, folder / (root), Save.
+
+UPDATING THE SITE LATER (new games etc.)
+   Open the repo, click the file (e.g. index.html) > pencil icon, or "Add file > Upload files"
+   to replace it. Commit. The site updates in 1-2 minutes.
+
+GET IT ON GOOGLE
+1. Go to https://search.google.com/search-console and add the property
+   https://getsupermax.github.io/ (URL prefix). Verify with the HTML tag option:
+   paste the <meta name="google-site-verification" ...> line into index.html
+   just under <head>, upload it again, then press Verify.
+2. In Search Console > Sitemaps, submit:  sitemap.xml
+3. Use "URL inspection" on the home page and press "Request indexing".
+   Google usually lists a new site within a few days to two weeks.
+4. Put the link in your TikTok bio, Discord, Gumroad page and YouTube - links from
+   other places help Google find and rank it faster.
+
+OPTIONAL LATER: a .com name (about $10 a year) can point at the same free site
+(repo Settings > Pages > Custom domain). Not needed to show up on Google.

@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SuperMax – TikTok LIVE Interactive Game Mods for PC</title>
-<meta name="claude:search" content="Marketing website for SuperMax, a Windows app that lets TikTok LIVE viewers control PC games with gifts, likes and follows. Dark neon landing page with glowing RGB buttons, glass feature cards, setup steps, a grid of 17 supported games, pricing and FAQ.">
-<meta name="description" content="SuperMax lets your TikTok LIVE viewers control your PC games with gifts, likes, follows and shares. 17 interactive games, text to speech, leaderboard and one-click mod installs.">
+<meta name="claude:search" content="Marketing website for SuperMax, a Windows app that lets TikTok LIVE viewers control PC games with gifts, likes and follows. Dark neon landing page with glowing RGB buttons, glass feature cards, setup steps, a grid of 18 supported games, pricing and FAQ.">
+<meta name="description" content="SuperMax lets your TikTok LIVE viewers control your PC games with gifts, likes, follows and shares. 18 interactive games, text to speech, leaderboard and one-click mod installs.">
 <meta name="keywords" content="TikTok LIVE games, TikTok interactive games, TikTok gift games, TikTok live mods, interactive streaming, SuperMax">
 <link rel="canonical" href="https://getsupermax.github.io/">
 <link rel="icon" type="image/png" href="img/logo.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="SuperMax – Let your TikTok LIVE viewers play your games">
-<meta property="og:description" content="Gifts, likes, follows and shares trigger real effects inside 17 PC games. One app, one connection, every game.">
+<meta property="og:description" content="Gifts, likes, follows and shares trigger real effects inside 18 PC games. One app, one connection, every game.">
 <meta property="og:image" content="https://getsupermax.github.io/img/logo.png">
 <meta property="og:url" content="https://getsupermax.github.io/">
 <meta name="twitter:card" content="summary">
@@ -217,7 +217,7 @@ header.top{border-bottom:0}
     </div>
     <div class="note">Windows 10 / 11 · Free updates · Cancel any time</div>
     <div class="stats">
-      <span class="pill"><span class="d"></span>17 games and counting</span>
+      <span class="pill"><span class="d"></span>18 games and counting</span>
       <span class="pill">Gifts · Likes · Follows · Shares</span>
     </div>
   </div>
@@ -256,7 +256,7 @@ header.top{border-bottom:0}
 </div></section>
 
 <section id="games"><div class="wrap">
-  <div class="h"><h2>17 games your viewers can control</h2><p class="lead">Each game has a SuperMax mod built for TikTok LIVE. You need your own copy of the game: most are on Steam, and some are free browser games that open right inside SuperMax.</p></div>
+  <div class="h"><h2>18 games your viewers can control</h2><p class="lead">Each game has a SuperMax mod built for TikTok LIVE. Steam games need your own copy of the game. SuperMax exclusives come with the app.</p></div>
   <div class="grid games" id="gameGrid"></div>
 </div></section>
 
@@ -266,7 +266,7 @@ header.top{border-bottom:0}
     <h3 style="margin:0;font-size:22px">SuperMax Pro</h3>
     <div class="amt">$19.99<span> / month</span></div>
     <ul>
-      <li>All 17 interactive games, plus every new one we add</li>
+      <li>All 18 interactive games, plus every new one we add</li>
       <li>Map any gift, like, follow or share to any effect</li>
       <li>Text to speech for chat</li>
       <li>Live feed, stats and top gifter leaderboard</li>
@@ -281,7 +281,7 @@ header.top{border-bottom:0}
 
 <section id="faq"><div class="wrap faq">
   <div class="h"><h2>Questions</h2></div>
-  <details><summary>Do I need to own the games?</summary><p>Yes. SuperMax adds the interactive mod, but you need your own copy of each game. Several are cheap or free on Steam, and some are free browser games that open inside SuperMax.</p></details>
+  <details><summary>Do I need to own the games?</summary><p>For Steam games, yes: SuperMax adds the interactive mod, but you need your own copy. Many are cheap or free on Steam. SuperMax exclusives come with the app, nothing else to buy.</p></details>
   <details><summary>Does it work with TikTok LIVE Studio and OBS?</summary><p>Yes. SuperMax runs beside whatever you stream with. It reads your live events straight from TikTok, so no extra plugins are needed.</p></details>
   <details><summary>Do I need to be good with computers?</summary><p>No. Installing a mod is one click, and every game comes with ready-made effects you just pair with gifts.</p></details>
   <details><summary>Can I use it on more than one PC?</summary><p>Each key works on 2 PCs. Reinstalling Windows on the same PC never locks you out.</p></details>
@@ -309,11 +309,12 @@ header.top{border-bottom:0}
 <script>
 {
 const ST = 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/';
-// t title, s Steam app id, c cover (neon art shows if it can't load), h two hues for the neon art, web = free browser game
+// t title, s Steam app id, c cover (neon art shows if it can't load), h two hues for the neon art, no s = SuperMax exclusive
 const GAMES = [
  {t:"Shred a Billion", s:"5472090", c:"img/shredabillion.jpg", h:[140,50], d:"Money rains in, the drones haul it out, the shredder eats it. Chat adds or steals cash, sends drones, triggers shredder overdrive and puts you in jail.", fx:["Add money","Drones steal","Overdrive","Golden pallet","Jail","Reset"]},
  {t:"Desert Cleaner", s:"5531790", c:"img/desertcleaner.jpg", h:[35,15], d:"Chat digs the desert away or piles the sand back, sends helper robots, jails you and resets the oasis unless someone saves you.", fx:["Remove sand","Sandstorm","Sand worm","Dynamite","Robots","Jail"]},
  {t:"Log Riders", s:"4082750", c:"img/logriders.jpg", h:[25,120], d:"Two lumberjacks balance a rolling log while chat spawns rocks and hay, knocks riders off, jumps checkpoints and jails the log.", fx:["Spawn rocks","Push the log","Knock riders","Checkpoints","Jail"]},
+ {t:"4 Wheel Challenge", s:"3504700", c:"img/fourwheel.jpg", h:[190,40], d:"Chat launches and boosts your wheelchair, blows it apart, drops watermelons on you, makes you dance and sends you back to level 1 unless someone saves you.", fx:["Launch","Boost","Explode","Watermelons","Dance","Reset"]},
  {t:"Just Farm", s:"5341880", c:"img/justfarm.jpg", h:[95,45], d:"Cut and grow crops while chat jails the tractor, swaps drivers and resets the farm.", fx:["Grow crops","Cut crops","New driver","Helper tractor","Jail","Reset"]},
  {t:"Knit Knit Tidy Up Together", s:"5523370", c:"img/knitknit.jpg", h:[320,280], d:"Tidy the yarn shop while chat adds yarn, steals it, jails you and resets the shop.", fx:["Add yarn","Remove yarn","Jail","Give points","Reset"]},
  {t:"Big Ice", c:"img/bigice.webp", h:[195,230], web:1, d:"Chat breaks the giant ice block and melts it into cash, or grows it back bigger, freezes you in an ice jail and resets the game unless someone saves you.", fx:["Break ice","Add ice","Flamethrower","Ice jail","Reset"]},
@@ -336,7 +337,7 @@ document.getElementById('gameGrid').innerHTML = GAMES.map((g) => {
   const link = g.s ? `<a class="more" href="https://store.steampowered.com/app/${g.s}/" rel="nofollow">See it on Steam →</a>` : '';
   return `<article class="game" style="--glow:hsl(${g.h[0]} 100% 60%)"><div class="cover"><div class="art" style="${art(g.h)}"></div><strong>${esc(g.t)}</strong>
     ${img ? `<img loading="lazy" src="${esc(img)}" alt="${esc(g.t)} TikTok LIVE mod" onerror="this.remove()">` : ''}
-    <span class="badge ${g.web || g.own ? 'free' : ''}">${g.own ? 'SuperMax exclusive' : g.web ? 'Free browser game' : 'Steam'}</span></div>
+    <span class="badge ${g.web || g.own ? 'free' : ''}">${g.s ? 'Steam' : 'SuperMax exclusive'}</span></div>
     <div class="body"><h3>${esc(g.t)}</h3><p>${esc(g.d)}</p><div class="tags">${g.fx.map((f) => `<span class="tag">${esc(f)}</span>`).join('')}</div>${link}</div></article>`;
 }).join('');
 document.getElementById('yr').textContent = new Date().getFullYear();
