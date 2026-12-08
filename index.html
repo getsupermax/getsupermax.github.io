@@ -327,7 +327,7 @@ const GAMES = [
  {t:"Drink the Ocean", c:"img/drinktheocean.webp", h:[190,215], web:1, d:"Drain the ocean while chat pours it back in, hands out upgrades and sends surprises.", fx:["Add water","Upgrades","Jail","Reset"]},
  {t:"Every Last Grain", c:"img/everylastgrain.webp", h:[40,20], web:1, d:"Clear every last grain while viewers pile more on, give you tools and money or reset your progress.", fx:["Add grains","Tools","Money","Reset"]},
  {t:"Paint the Town", s:"5569910", c:"img/paintthetown.jpg", h:[330,170], d:"Paint the town while chat splashes colours, helps you finish or wipes the walls clean.", fx:["Paint","Wipe","Jail","Reset"]},
- {t:"Goose Egg Rush", s:"4112070", c:"img/gooseeggrush.jpg", h:[55,200], d:"Chase the eggs while gifts spawn more geese, speed things up and cause chaos.", fx:["Spawn","Boost","Chaos"]}
+ {t:"Goose Egg Rush", own:1, c:"img/gooseeggrush.jpg", h:[55,200], d:"Chase the eggs while gifts spawn more geese, speed things up and cause chaos.", fx:["Spawn","Boost","Chaos"]}
 ];
 const esc = (s) => String(s).replace(/[&<>"']/g, (m) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const art = (h) => `background:radial-gradient(circle at 25% 20%,hsl(${h[0]} 100% 62% / .9),transparent 55%),radial-gradient(circle at 85% 90%,hsl(${h[1]} 100% 58% / .85),transparent 55%),linear-gradient(135deg,hsl(${h[0]} 70% 18%),hsl(${h[1]} 70% 12%))`;
