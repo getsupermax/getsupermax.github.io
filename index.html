@@ -250,6 +250,11 @@ header.top{border-bottom:0}
 @keyframes npeq{0%,100%{height:20%}50%{height:100%}}
 @keyframes nppop{from{transform:translateY(10px);opacity:0}}
 @media(max-width:980px){.np{grid-template-columns:1fr;justify-items:center;text-align:center}.npside{width:100%;max-width:360px}.npmid{width:100%}.ttbody{grid-template-columns:1fr}}
+.prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:26px;max-width:1080px;margin:0 auto;align-items:stretch}
+.prices .price{max-width:none;margin:0;display:flex;flex-direction:column;align-items:center}
+.prices .price ul{flex:1;width:100%}
+.pfree{border:2px solid rgba(61,255,162,.6)!important;background:radial-gradient(400px 200px at 50% 0,rgba(61,255,162,.18),transparent),linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.03))}
+.pfree .amt{color:var(--up)}
 .show{display:grid;gap:26px;margin-bottom:70px}
 .shot{margin:0;border-radius:22px;overflow:hidden;border:1px solid rgba(255,255,255,.22);box-shadow:0 24px 60px rgba(0,0,0,.45)}
 .shot img{display:block;width:100%;height:auto}
@@ -379,20 +384,37 @@ header.top{border-bottom:0}
 
 <section id="pricing"><div class="wrap">
   <div class="h"><h2>Stream tools are FREE. <span class="rgbtxt">Games are Pro.</span></h2></div>
+  <div class="prices">
+  <div class="card price pfree">
+    <h3 style="margin:0;font-size:22px">SuperMax Free</h3>
+    <div class="amt">$0<span> forever</span></div>
+    <ul>
+      <li>Text to speech with 336 natural voices</li>
+      <li>Sound effects on any gift</li>
+      <li>All overlays: gift banner, goals, MVP, top 3, top streak, chat, 3D big gift show</li>
+      <li>Spotify song requests with !play, !skip and !revoke</li>
+      <li>Now Playing player overlay</li>
+      <li>Win counter with hotkeys</li>
+      <li>Live feed, stats and top gifter leaderboard</li>
+      <li>No TikFinity, no OBS, no other apps needed</li>
+    </ul>
+    <span class="run"><a class="btn big" href="https://github.com/khan93709/supermax-releases/releases/latest/download/SuperMax-Setup.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>Download free</a></span>
+    <div class="note">Windows 10 / 11 · No card needed</div>
+  </div>
   <div class="card price">
     <h3 style="margin:0;font-size:22px">SuperMax Pro</h3>
     <div class="amt">$19.99<span> / month</span></div>
     <ul>
+      <li>Everything in Free, plus:</li>
       <li>All 20 interactive games, plus every new one we add</li>
-      <li>Map any gift, like, follow or share to any effect</li>
-      <li>Gift sound effects, overlays, 336 AI voices and Spotify song requests</li>
-      <li>Live feed, stats and top gifter leaderboard</li>
-      <li>Automatic app and mod updates</li>
+      <li>Map any gift, like, follow or share to any game effect</li>
+      <li>One-click mod installs and automatic mod updates</li>
       <li>Use on up to 2 PCs</li>
       <li>Help and news on our Discord</li>
     </ul>
     <span class="run"><a class="btn" href="https://getsupermax.gumroad.com/l/supermax">Get SuperMax Pro</a></span>
     <div class="note">Secure checkout by Gumroad. Cancel any time.</div>
+  </div>
   </div>
 </div></section>
 
