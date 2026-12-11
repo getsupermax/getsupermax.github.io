@@ -19,7 +19,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"SuperMax","operatingSystem":"Windows 10, Windows 11","applicationCategory":"GameApplication","description":"Desktop app that connects your TikTok LIVE to PC games, so viewer gifts, likes, follows and shares trigger effects in the game.","offers":{"@type":"Offer","price":"19.99","priceCurrency":"USD"},"downloadUrl":"https://github.com/khan93709/supermax-releases/releases/latest/download/SuperMax-Setup.exe"}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"SuperMax","operatingSystem":"Windows 10, Windows 11","applicationCategory":"GameApplication","description":"Desktop app that connects your TikTok LIVE to PC games, so viewer gifts, likes, follows and shares trigger effects in the game.","offers":{"@type":"Offer","price":"9.99","priceCurrency":"USD"},"downloadUrl":"https://github.com/khan93709/supermax-releases/releases/latest/download/SuperMax-Setup.exe"}
 </script>
 <style>
 /* VOICE: premium gamer gear, loud but polished
@@ -403,7 +403,7 @@ header.top{border-bottom:0}
   </div>
   <div class="card price">
     <h3 style="margin:0;font-size:22px">SuperMax Pro</h3>
-    <div class="amt">$19.99<span> / month</span></div>
+    <div class="amt"><b id="proPrice" style="font-weight:900">$9.99+</b><span> / month</span></div>
     <ul>
       <li>Everything in Free, plus:</li>
       <li>All 20 interactive games, plus every new one we add</li>
@@ -516,6 +516,7 @@ function speak() {
 }
 speak();
 }
+fetch('https://supermax-license.siriuscontrol.workers.dev/price').then((r) => r.json()).then((d) => { if (d && d.ok && +d.price > 0) document.getElementById('proPrice').textContent = (d.currency === 'USD' ? '$' : d.currency + ' ') + d.price.replace(/\.00$/, '') + '+'; }).catch(() => {});
 </script>
 </body>
 </html>
