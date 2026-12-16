@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google-site-verification" content="YdViNmEPJjmP_SHf-bMa9aNrRiQS5FILifFVNvhCMv4" />
 <title>SuperMax – All-in-One TikTok LIVE App: Game Mods, Overlays, TTS, Song Requests</title>
-<meta name="claude:search" content="Marketing website for SuperMax, a Windows app that lets TikTok LIVE viewers control PC games with gifts, likes and follows. Dark neon landing page with glowing RGB buttons, glass feature cards, setup steps, a grid of 21 supported games, pricing and FAQ.">
+<meta name="claude:search" content="Marketing website for SuperMax, a Windows app that lets TikTok LIVE viewers control PC games with gifts, likes and follows. Dark neon landing page with glowing RGB buttons, glass feature cards, setup steps, a grid of 23 supported games, pricing and FAQ.">
 <meta name="description" content="The all-in-one TikTok LIVE app for PC. Gift-controlled game mods, gift sound effects, overlays, 336 AI voices, Spotify song requests, live feed and leaderboard. No TikFinity, no OBS, no extra apps.">
 <meta name="keywords" content="TikTok LIVE games, TikTok interactive games, TikTok gift games, TikTok live mods, interactive streaming, SuperMax">
 <link rel="canonical" href="https://getsupermax.github.io/">
@@ -116,6 +116,8 @@ h2{font-size:clamp(30px,4.6vw,48px);line-height:1.05;font-weight:900;letter-spac
 .badge{position:absolute;top:10px;left:10px;z-index:2;font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:999px;background:rgba(6,11,28,.8);border:1px solid var(--line)}
 .badge.free{color:var(--up)}
 .newb{position:absolute;top:10px;right:10px;z-index:2;font-size:12px;font-weight:900;letter-spacing:.06em;padding:4px 11px;border-radius:999px;background:#ff2d3d;color:#fff;box-shadow:0 0 14px rgba(255,45,61,.7)}
+.soonb{position:absolute;top:10px;right:10px;z-index:2;font-size:12px;font-weight:900;letter-spacing:.06em;padding:4px 11px;border-radius:999px;background:#ffd23d;color:#3a2a00;box-shadow:0 0 14px rgba(255,210,61,.7)}
+.game.issoon{border-color:#ffd23d;box-shadow:0 0 0 1px #ffd23d,0 0 22px rgba(255,210,61,.35)}
 .game.isnew{border-color:#ff2d3d;box-shadow:0 0 0 1px #ff2d3d,0 0 22px rgba(255,45,61,.35)}
 .game .sub{margin:-2px 0 8px;font-size:13px;font-weight:600;color:var(--mid)}
 .game .body{padding:18px 20px 20px;flex:1;display:flex;flex-direction:column}
@@ -300,7 +302,7 @@ header.top{border-bottom:0}
     </div>
     <div class="note">Windows 10 / 11 · Free updates · Cancel any time</div>
     <div class="stats">
-      <span class="pill"><span class="d"></span>21 games and counting</span>
+      <span class="pill"><span class="d"></span>23 games and counting</span>
       <span class="pill">Mods · Sounds · Overlays · TTS · Songs</span><span class="pill">Zero extra apps</span>
     </div>
   </div>
@@ -354,7 +356,7 @@ header.top{border-bottom:0}
       <span class="freetag">FREE</span>
     </div>
   </div>
-  <div class="h" id="games"><h2>21 games your viewers can control</h2><p class="lead">Steam games need your own copy. SuperMax exclusives come with the app.</p></div>
+  <div class="h" id="games"><h2>23 games your viewers can control</h2><p class="lead">Steam games need your own copy. SuperMax exclusives come with the app.</p></div>
   <div class="grid games" id="gameGrid"></div>
   <div class="h" style="margin-top:70px"><h2>And everything else. <span class="rgbtxt">Built in.</span></h2></div>
   <div class="grid minis">
@@ -409,7 +411,7 @@ header.top{border-bottom:0}
     <div class="amt"><b id="proPrice" style="font-weight:900">$9.99+</b><span> / month</span></div>
     <ul>
       <li>Everything in Free, plus:</li>
-      <li>All 21 interactive games, plus every new one we add</li>
+      <li>All 23 interactive games, plus every new one we add</li>
       <li>Map any gift, like, follow or share to any game effect</li>
       <li>One-click mod installs and automatic mod updates</li>
       <li>Use on up to 2 PCs</li>
@@ -454,6 +456,9 @@ header.top{border-bottom:0}
 const ST = 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/';
 // t title, s Steam app id, c cover (neon art shows if it can't load), h two hues for the neon art, no s = SuperMax exclusive
 const GAMES = [
+ {t:"Duckload", s:"3928950", n:1, c:"img/duckload.jpg", h:[45,200], d:"Ducks rain from the sky while chat adds more or takes them away. Suck them up with the vacuum to bring the counter down, right-click to throw every collected duck into the river at once, and watch out for jail.", fx:["Duck rain","Remove ducks","Duck counter","Throw to river","Jail"]},
+ {t:"Squeegee Crew", n:1, c:"img/squeegeecrew.webp", h:[195,40], web:1, d:"Wash every window on a 100-floor skyscraper while chat dirties the glass or soaps it clean, sends bird poop, pigeons, the hawk and strong wind, locks you in a window-washer cage and resets the whole tower unless someone saves you.", fx:["Add dirt","Soap clean","Bird poop","Hawk","Pigeons","Wind","Jail","Reset"]},
+ {t:"Too Many Lemons", soon:1, c:"img/toomanylemons.webp", h:[52,85], web:1, sub:"Coming soon to SuperMax", d:"A billion lemons just landed on your lemonade stand and they are blocking the whole street. Start by squeezing single lemons into $1 cups, then grab a hand juicer, a bigger bucket, a faster press and a wheel loader, all the way up to a bucket wheel tearing into a mountain of lemons. Coming soon to SuperMax, with chat controlling the lemon pile.", fx:["Incremental","1-4 players co-op","Lemon mountain","Coming soon"]},
  {t:"Angry Ball", s:"5030470", sub:"Steam game: Red Ball 4", n:1, c:"img/angryball.jpg", h:[0,30], d:"Roll through whole worlds in one big level while chat adds or removes distance, speeds you up or slows you down, locks you in jail, drops bombs and resets the run unless someone saves you.", fx:["Add distance","Remove distance","Speed up","Slow down","Jail","Bombs","Reset"]},
  {t:"Shred a Billion", s:"5472080", c:"img/shredabillion.jpg", h:[140,50], d:"Money rains in, the drones haul it out, the shredder eats it. Chat adds or steals cash, sends drones, triggers shredder overdrive and puts you in jail.", fx:["Add money","Drones steal","Overdrive","Golden pallet","Jail","Reset"]},
  {t:"Desert Cleaner", s:"5531790", c:"img/desertcleaner.jpg", h:[35,15], d:"Chat digs the desert away or piles the sand back, sends helper robots, jails you and resets the oasis unless someone saves you.", fx:["Remove sand","Sandstorm","Sand worm","Dynamite","Robots","Jail"]},
@@ -481,9 +486,9 @@ const art = (h) => `background:radial-gradient(circle at 25% 20%,hsl(${h[0]} 100
 document.getElementById('gameGrid').innerHTML = GAMES.map((g) => {
   const img = g.c || (g.s ? ST + g.s + '/header.jpg' : '');
   const link = g.s ? `<a class="more" href="https://store.steampowered.com/app/${g.s}/" rel="nofollow">See it on Steam →</a>` : '';
-  return `<article class="game${g.n ? ' isnew' : ''}" style="--glow:hsl(${g.h[0]} 100% 60%)"><div class="cover"><div class="art" style="${art(g.h)}"></div><strong>${esc(g.t)}</strong>
+  return `<article class="game${g.n ? ' isnew' : ''}${g.soon ? ' issoon' : ''}" style="--glow:hsl(${g.h[0]} 100% 60%)"><div class="cover"><div class="art" style="${art(g.h)}"></div><strong>${esc(g.t)}</strong>
     ${img ? `<img loading="lazy" src="${esc(img)}" alt="${esc(g.t)} TikTok LIVE mod" onerror="this.remove()">` : ''}
-    <span class="badge ${g.web || g.own ? 'free' : ''}">${g.s ? 'Steam' : 'SuperMax exclusive'}</span>${g.n ? '<span class="newb">NEW</span>' : ''}</div>
+    <span class="badge ${g.web || g.own ? 'free' : ''}">${g.s ? 'Steam' : 'SuperMax exclusive'}</span>${g.n ? '<span class="newb">NEW</span>' : ''}${g.soon ? '<span class="soonb">COMING SOON</span>' : ''}</div>
     <div class="body"><h3>${esc(g.t)}</h3>${g.sub ? `<div class="sub">${esc(g.sub)}</div>` : ''}<p>${esc(g.d)}</p><div class="tags">${g.fx.map((f) => `<span class="tag">${esc(f)}</span>`).join('')}</div>${link}</div></article>`;
 }).join('');
 document.getElementById('yr').textContent = new Date().getFullYear();
