@@ -185,14 +185,45 @@ header.top{border-bottom:0}
 .hero .ring{width:72px;height:72px;margin:0;display:inline-grid}
 .hero .ring img{width:58px;height:58px}
 .hero .kick{display:flex;align-items:center;gap:14px;font-weight:700;color:var(--mid)}
-.collage{position:relative;aspect-ratio:1/0.92}
-.collage figure{position:absolute;margin:0;width:62%;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.22);box-shadow:0 20px 50px rgba(0,0,0,.5);aspect-ratio:460/215;background:#0b1430}
-.collage img{width:100%;height:100%;object-fit:cover;display:block}
-.collage figure:nth-child(1){left:0;top:4%;transform:rotate(-5deg)}
-.collage figure:nth-child(2){right:0;top:0;transform:rotate(4deg)}
-.collage figure:nth-child(3){left:6%;top:38%;transform:rotate(3deg);z-index:2}
-.collage figure:nth-child(4){right:2%;top:58%;transform:rotate(-4deg);z-index:3}
-.collage .float{position:absolute;z-index:4}
+/* ── newest game: big hero feature + full details inside the game list ── */
+.hero{padding-top:44px}
+.hero .split{grid-template-columns:1fr 1.04fr;gap:40px;align-items:start}
+.hero h1{font-size:clamp(38px,5.4vw,66px)}
+.hero .cta{gap:16px}
+.hero .btn.big{padding:0 32px}
+.badge.free{margin:0;padding:4px 10px;border:1px solid var(--line);border-radius:999px;background:rgba(6,11,28,.8)}
+.feat{position:relative;display:block;border-radius:26px;overflow:hidden;color:var(--ink);text-decoration:none;background:#0a1024;border:2px solid #ff2d3d;box-shadow:0 0 34px rgba(255,45,61,.35),0 26px 60px rgba(0,0,0,.55);transition:transform .25s,box-shadow .25s}
+.feat:hover{transform:translateY(-4px);box-shadow:0 0 46px rgba(255,45,61,.5),0 30px 66px rgba(0,0,0,.6)}
+.feat:focus-visible,.full:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.feat .top1{display:flex;align-items:center;gap:14px;padding:16px 20px;font-weight:900;font-size:clamp(19px,2.3vw,27px);line-height:1.1;letter-spacing:-.01em}
+.feat .rednew{flex:none;background:#ff2d3d;color:#fff;font-weight:900;font-size:clamp(17px,1.9vw,22px);letter-spacing:.06em;line-height:1;padding:9px 16px;border-radius:999px;animation:newglow 1.8s ease-in-out infinite}
+@keyframes newglow{0%,100%{box-shadow:0 0 0 0 rgba(255,45,61,.7)}60%{box-shadow:0 0 0 12px rgba(255,45,61,0)}}
+.feat img{display:block;width:100%;aspect-ratio:460/215;object-fit:cover}
+.feat .in{padding:18px 20px 20px}
+.feat .nm{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:clamp(24px,2.8vw,32px);font-weight:900;line-height:1.1;letter-spacing:-.02em}
+.kind{font-size:13px;font-weight:800;letter-spacing:0;padding:5px 12px;border-radius:999px;color:var(--up);border:1px solid rgba(61,255,162,.5)}
+.kind.steam{color:#bfefff;border-color:rgba(56,213,255,.5)}
+.hero .feat p{margin:10px 0 16px;font-size:16.5px;line-height:1.5;max-width:none}
+.feat .go{display:flex;align-items:center;justify-content:center;gap:10px;min-height:50px;border-radius:999px;background:#d91627;color:#fff;font-weight:800;font-size:16.5px}
+.game .full{align-self:flex-start;margin-top:16px;font:inherit;font-weight:800;font-size:14.5px;color:#fff;cursor:pointer;min-height:44px;padding:0 20px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid var(--edge)}
+.game .full:hover{background:rgba(255,255,255,.18)}
+.game.open{grid-column:1/-1}
+.game.open:hover{transform:none}
+.game.open .cover{width:100%;max-height:430px}
+.game.open .cover img{object-position:50% 30%}
+.game.open .body{padding:28px clamp(20px,3vw,36px) 32px}
+.game.open h3{font-size:clamp(26px,3.4vw,38px);line-height:1.1;font-weight:900;letter-spacing:-.02em}
+.game.open .short{display:none}
+.game .long[hidden]{display:none}
+.long .praise{font-size:clamp(18px,2vw,22px);line-height:1.45;font-weight:700;color:var(--ink);margin:6px 0 24px;max-width:60ch}
+.long .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:30px 44px}
+.long h4{margin:0 0 10px;font-size:19px;font-weight:800}
+.long .about p{max-width:60ch;font-size:16px}
+.fxl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px 26px}
+.fxl li{color:var(--mid);font-size:14.5px;line-height:1.45}
+.fxl b{display:block;color:var(--ink);font-size:15.5px}
+.long .get{margin-top:28px}
+@media(max-width:900px){.hero{padding-top:24px}.hero .split{grid-template-columns:1fr}.feat{order:-1}.long .two{grid-template-columns:1fr}}
 .pill{border-color:var(--line);box-shadow:none}
 .free{text-align:center;margin:0 auto 44px;padding:34px 20px;border-radius:30px;border:2px solid rgba(61,255,162,.55);background:radial-gradient(500px 200px at 50% 0,rgba(61,255,162,.22),transparent),rgba(6,11,28,.55)}
 .fbig{font-size:clamp(40px,7vw,78px);font-weight:900;letter-spacing:-.03em;line-height:1}
@@ -275,7 +306,7 @@ header.top{border-bottom:0}
 .nope .yes{color:#062;background:var(--up);border-color:var(--up)}
 .tag{box-shadow:none}
 .badge{box-shadow:none}
-@media(max-width:900px){.hero .split{grid-template-columns:1fr}.collage{max-width:560px;margin:10px auto 0;width:100%}}
+@media(max-width:900px){.hero .split{grid-template-columns:1fr}.feat{margin:0}}
 @media(max-width:860px){nav{display:none}}
 @media(max-width:600px){header .btnwrap{display:none}.btn.dl{min-height:44px;padding:0 18px;font-size:15px}.brand small{display:none}.hero{padding-top:50px}.ring{width:150px;height:150px}.ring img{width:116px;height:116px}.float{display:none}section{padding:60px 0}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -306,15 +337,7 @@ header.top{border-bottom:0}
       <span class="pill">Mods · Sounds · Overlays · TTS · Songs</span><span class="pill">Zero extra apps</span>
     </div>
   </div>
-  <div class="collage" aria-hidden="true">
-    <figure><img src="img/shredabillion.jpg" alt=""></figure>
-    <figure><img src="img/bigice.webp" alt=""></figure>
-    <figure><img src="img/desertcleaner.jpg" alt=""></figure>
-    <figure><img src="img/hairyguy.webp" alt=""></figure>
-    <span class="float" style="left:2%;top:30%">Rose <b>×20</b> → Add money</span>
-    <span class="float" style="right:4%;top:44%;animation-delay:-2s">Galaxy → Sandstorm</span>
-    <span class="float" style="left:20%;top:86%;animation-delay:-4s">Lion → <b>JAIL!</b></span>
-  </div>
+  <a class="feat" id="feat" href="#games"></a>
 </div></div>
 
 <section id="what"><div class="wrap">
@@ -455,11 +478,27 @@ header.top{border-bottom:0}
 {
 const ST = 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/';
 // t title, s Steam app id, c cover (neon art shows if it can't load), h two hues for the neon art, no s = SuperMax exclusive
+// NEWEST GAME FIRST. The first game here without soon:1 is the big front-page feature and the only one with the red NEW badge,
+// so adding a new game on top moves both to it. Give every new game: id (its link), hook (front page line), praise, about, list ([effect, what it does]).
 const GAMES = [
- {t:"Duckload", s:"3928950", n:1, c:"img/duckload.jpg", h:[45,200], d:"Ducks rain from the sky while chat adds more or takes them away. Suck them up with the vacuum to bring the counter down, right-click to throw every collected duck into the river at once, and watch out for jail.", fx:["Duck rain","Remove ducks","Duck counter","Throw to river","Jail"]},
- {t:"Squeegee Crew", n:1, c:"img/squeegeecrew.webp", h:[195,40], web:1, d:"Wash every window on a 100-floor skyscraper while chat dirties the glass or soaps it clean, sends bird poop, pigeons, the hawk and strong wind, locks you in a window-washer cage and resets the whole tower unless someone saves you.", fx:["Add dirt","Soap clean","Bird poop","Hawk","Pigeons","Wind","Jail","Reset"]},
+ {t:"Scary Elevator", id:"scary-elevator", c:"img/scaryelevator.jpg", h:[10,25], web:1, d:"Ride down 500 floors, save the people and shut the door on the monsters, while chat sends the elevator up and down and puts its own names on whatever is waiting outside.",
+  fx:["Add floors","Send monsters","Boss monster","Door stuck open","Lights out","Upside down","Reset"],
+  hook:"500 floors down. Every monster at the door carries a viewer's name. Save the people, shut the door, and hope nobody sends the boss.",
+  praise:"One of the most intense games you can put on a LIVE. Every time the doors open, your whole chat holds its breath with you.",
+  about:["You run an elevator that starts on floor 500 and has to reach 0. At each stop the doors open on someone new. Let the people in, and press CLOSE before a monster gets inside. If one gets you, you go 10 floors back up.",
+   "All 500 floors look different, so there is always something new to see on the way down. You need to save 150 people to win. Get to 0 with everyone safe, hold it through a 20 second countdown, and the doors open so the people you saved walk out with their names over their heads."],
+  list:[["Add floors","The elevator really rides up by that many floors. No limit."],["Remove floors","Rides you down by that many floors, all the way to the lobby at 0."],["Cable snap","The doors slam open and shut, the cable breaks and you go up."],["Express ride","The doors slam open and shut and you race down."],["More or fewer people","Changes how many people you must save."],["Send monsters","A different monster at every stop, with the gifter's name on top."],["Gifter at the door","The next visitor has the gifter's own photo as its face."],["Rush hour","The next stops come one after another, very fast."],["Monster party","Only monsters, until the time runs out."],["Boss monster","Spam CLOSE to keep the boss out."],["Door stuck open","CLOSE does nothing until the time is over."],["Stuck door","CLOSE needs many presses to work."],["Knock knock","Loud banging on the door, with the gifter's name."],["Lights out and fog","You can hardly see who is coming."],["Upside down","The whole elevator hangs on its head."],["Reset and Save","A big timer sends you back to floor 500, unless someone saves you."]]},
+ {t:"The Last Elevator", id:"the-last-elevator", c:"img/lastelevator.jpg", h:[15,40], web:1, d:"Get from 1,000 floors down to 0 through a burning, flooded and frozen building, while chat adds floors, snaps the cable and sends monsters to your door.",
+  fx:["Add floors","Cable snap","Gifter at the door","Boss visitor","Swapped buttons","Lights out","Reset"],
+  hook:"1,000 floors to go, and chat decides who is waiting behind the doors.",
+  praise:"Quick, tense and easy to follow, even for someone who just joined your LIVE. One look at the counter and they want to push it up or down.",
+  about:["You start 1,000 floors up and have to reach 0. The doors open, you look at who is standing there, and you choose ALLOW or CLOSE. Let a monster in and it costs you 50 floors.",
+   "The building changes as you go: an old tower, a hospital, a hotel, then flooded, burning and frozen floors. Reach 0, hold it through a 20 second countdown, and you win."],
+  list:[["Add floors","The counter goes up by exactly that many. No limit."],["Remove floors","The counter goes down, and turns red below 0."],["Cable snap","Sparks fly and the elevator shoots up."],["Express ride","The doors shut and you race down."],["Gifter at the door","The next visitor has the gifter's photo as its face."],["Rush hour","Visitors come one after another, very fast."],["Monster party","Every visitor is a monster for a while."],["Boss visitor","A giant walks in. Spam CLOSE to stop it."],["Knock knock","Loud banging on the door, with the gifter's name."],["Lights out and foggy glass","It is hard to see who is coming."],["Swapped buttons","ALLOW and CLOSE trade places."],["Stuck door","CLOSE needs many presses to work."],["Reset and Save","A big timer sends you back to 1,000 floors, unless someone saves you."]]},
+ {t:"Duckload", s:"3928950", c:"img/duckload.jpg", h:[45,200], d:"Ducks rain from the sky while chat adds more or takes them away. Suck them up with the vacuum to bring the counter down, right-click to throw every collected duck into the river at once, and watch out for jail.", fx:["Duck rain","Remove ducks","Duck counter","Throw to river","Jail"]},
+ {t:"Squeegee Crew", c:"img/squeegeecrew.webp", h:[195,40], web:1, d:"Wash every window on a 100-floor skyscraper while chat dirties the glass or soaps it clean, sends bird poop, pigeons, the hawk and strong wind, locks you in a window-washer cage and resets the whole tower unless someone saves you.", fx:["Add dirt","Soap clean","Bird poop","Hawk","Pigeons","Wind","Jail","Reset"]},
  {t:"Too Many Lemons", soon:1, c:"img/toomanylemons.webp", h:[52,85], web:1, sub:"Coming soon to SuperMax", d:"A billion lemons just landed on your lemonade stand and they are blocking the whole street. Start by squeezing single lemons into $1 cups, then grab a hand juicer, a bigger bucket, a faster press and a wheel loader, all the way up to a bucket wheel tearing into a mountain of lemons. Coming soon to SuperMax, with chat controlling the lemon pile.", fx:["Incremental","1-4 players co-op","Lemon mountain","Coming soon"]},
- {t:"Angry Ball", s:"5030470", sub:"Steam game: Red Ball 4", n:1, c:"img/angryball.jpg", h:[0,30], d:"Roll through whole worlds in one big level while chat adds or removes distance, speeds you up or slows you down, locks you in jail, drops bombs and resets the run unless someone saves you.", fx:["Add distance","Remove distance","Speed up","Slow down","Jail","Bombs","Reset"]},
+ {t:"Angry Ball", s:"5030470", sub:"Steam game: Red Ball 4", c:"img/angryball.jpg", h:[0,30], d:"Roll through whole worlds in one big level while chat adds or removes distance, speeds you up or slows you down, locks you in jail, drops bombs and resets the run unless someone saves you.", fx:["Add distance","Remove distance","Speed up","Slow down","Jail","Bombs","Reset"]},
  {t:"Shred a Billion", s:"5472080", c:"img/shredabillion.jpg", h:[140,50], d:"Money rains in, the drones haul it out, the shredder eats it. Chat adds or steals cash, sends drones, triggers shredder overdrive and puts you in jail.", fx:["Add money","Drones steal","Overdrive","Golden pallet","Jail","Reset"]},
  {t:"Desert Cleaner", s:"5531790", c:"img/desertcleaner.jpg", h:[35,15], d:"Chat digs the desert away or piles the sand back, sends helper robots, jails you and resets the oasis unless someone saves you.", fx:["Remove sand","Sandstorm","Sand worm","Dynamite","Robots","Jail"]},
  {t:"Log Riders", s:"4082750", c:"img/logriders.jpg", h:[25,120], d:"Two lumberjacks balance a rolling log while chat spawns rocks and hay, knocks riders off, jumps checkpoints and jails the log.", fx:["Spawn rocks","Push the log","Knock riders","Checkpoints","Jail"]},
@@ -483,14 +522,42 @@ const GAMES = [
 ];
 const esc = (s) => String(s).replace(/[&<>"']/g, (m) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const art = (h) => `background:radial-gradient(circle at 25% 20%,hsl(${h[0]} 100% 62% / .9),transparent 55%),radial-gradient(circle at 85% 90%,hsl(${h[1]} 100% 58% / .85),transparent 55%),linear-gradient(135deg,hsl(${h[0]} 70% 18%),hsl(${h[1]} 70% 12%))`;
+const long = (g) => g.list ? `<div class="long" id="${esc(g.id)}-more" hidden><p class="praise">${esc(g.praise)}</p><div class="two">
+    <div class="about"><h4>What the game is about</h4>${g.about.map((p) => `<p>${esc(p)}</p>`).join('')}</div>
+    <div><h4>What your viewers can do</h4><ul class="fxl">${g.list.map((f) => `<li><b>${esc(f[0])}</b>${esc(f[1])}</li>`).join('')}</ul></div></div>
+    <div class="get"><span class="run"><a class="btn" href="https://github.com/khan93709/supermax-releases/releases/latest/download/SuperMax-Setup.exe">Get SuperMax and play it</a></span></div></div>
+    <button class="full" type="button" aria-expanded="false" aria-controls="${esc(g.id)}-more">Show all effects</button>` : '';
+const kind = (g) => g.s ? 'Steam' : 'SuperMax exclusive';
+const NEWEST = GAMES.find((g) => !g.soon);
 document.getElementById('gameGrid').innerHTML = GAMES.map((g) => {
   const img = g.c || (g.s ? ST + g.s + '/header.jpg' : '');
   const link = g.s ? `<a class="more" href="https://store.steampowered.com/app/${g.s}/" rel="nofollow">See it on Steam →</a>` : '';
-  return `<article class="game${g.n ? ' isnew' : ''}${g.soon ? ' issoon' : ''}" style="--glow:hsl(${g.h[0]} 100% 60%)"><div class="cover"><div class="art" style="${art(g.h)}"></div><strong>${esc(g.t)}</strong>
+  return `<article ${g.id ? `id="${esc(g.id)}" ` : ''}class="game${g === NEWEST ? ' isnew' : ''}${g.soon ? ' issoon' : ''}" style="--glow:hsl(${g.h[0]} 100% 60%)"><div class="cover"><div class="art" style="${art(g.h)}"></div><strong>${esc(g.t)}</strong>
     ${img ? `<img loading="lazy" src="${esc(img)}" alt="${esc(g.t)} TikTok LIVE mod" onerror="this.remove()">` : ''}
-    <span class="badge ${g.web || g.own ? 'free' : ''}">${g.s ? 'Steam' : 'SuperMax exclusive'}</span>${g.n ? '<span class="newb">NEW</span>' : ''}${g.soon ? '<span class="soonb">COMING SOON</span>' : ''}</div>
-    <div class="body"><h3>${esc(g.t)}</h3>${g.sub ? `<div class="sub">${esc(g.sub)}</div>` : ''}<p>${esc(g.d)}</p><div class="tags">${g.fx.map((f) => `<span class="tag">${esc(f)}</span>`).join('')}</div>${link}</div></article>`;
+    <span class="badge ${g.web || g.own ? 'free' : ''}">${kind(g)}</span>${g === NEWEST ? '<span class="newb">NEW</span>' : ''}${g.soon ? '<span class="soonb">COMING SOON</span>' : ''}</div>
+    <div class="body"><h3>${esc(g.t)}</h3>${g.sub ? `<div class="sub">${esc(g.sub)}</div>` : ''}<p class="short">${esc(g.d)}</p><div class="tags short">${g.fx.map((f) => `<span class="tag">${esc(f)}</span>`).join('')}</div>${long(g)}${link}</div></article>`;
 }).join('');
+const show = (card, on) => {
+  card.classList.toggle('open', on);
+  card.querySelector('.long').hidden = !on;
+  const b = card.querySelector('.full'); b.setAttribute('aria-expanded', on); b.textContent = on ? 'Show less' : 'Show all effects';
+};
+document.querySelectorAll('.game .full').forEach((b) => b.addEventListener('click', () => {
+  const card = b.closest('.game'); show(card, !card.classList.contains('open')); card.scrollIntoView({block: 'start'});
+}));
+// a link like /#scary-elevator goes to that game and opens its details
+const openFromLink = () => {
+  const card = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+  if (card && card.classList.contains('game') && card.querySelector('.long')) { show(card, true); card.scrollIntoView({block: 'start'}); }
+};
+const feat = document.getElementById('feat');
+feat.href = '#' + (NEWEST.id || 'games');
+feat.innerHTML = `<div class="top1"><span class="rednew">NEW</span><span>New game supported</span></div>
+  <img src="${esc(NEWEST.c || ST + NEWEST.s + '/header.jpg')}" alt="${esc(NEWEST.t)} in SuperMax">
+  <div class="in"><div class="nm">${esc(NEWEST.t)}<span class="kind${NEWEST.s ? ' steam' : ''}">${NEWEST.s ? 'Steam game' : 'SuperMax exclusive'}</span></div><p>${esc(NEWEST.hook || NEWEST.d)}</p><div class="go">See the game and all its effects</div></div>`;
+feat.addEventListener('click', () => { if (location.hash === feat.hash) setTimeout(openFromLink); });
+addEventListener('hashchange', openFromLink);
+openFromLink();
 document.getElementById('yr').textContent = new Date().getFullYear();
 }
 {
