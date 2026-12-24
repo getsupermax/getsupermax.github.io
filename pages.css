@@ -91,8 +91,8 @@ h2{font-size:clamp(30px,4.6vw,48px);line-height:1.05;font-weight:900;letter-spac
 .cover strong{position:relative;font-size:clamp(22px,2.6vw,28px);font-weight:900;line-height:1.05;letter-spacing:-.01em;text-shadow:0 0 18px rgba(255,255,255,.55),0 2px 0 rgba(0,0,0,.3)}
 .cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .badge{position:absolute;top:10px;left:10px;z-index:2;font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:999px;background:rgba(6,11,28,.8);border:1px solid var(--line)}
-/* Robo Sweep: its logo sits at the top, so the label goes to the bottom */
-.cover:has(img[src$="robosweep.jpg"]) .badge{top:auto;bottom:10px}
+/* these covers have their logo at the top, so the label goes to the bottom */
+.cover:has(img[src$="robosweep.jpg"],img[src$="scaryelevator.jpg"],img[src$="lastelevator.jpg"]) .badge{top:auto;bottom:10px}
 .badge.free{color:var(--up)}
 .newb{position:absolute;top:10px;right:10px;z-index:2;font-size:12px;font-weight:900;letter-spacing:.06em;padding:4px 11px;border-radius:999px;background:#ff2d3d;color:#fff;box-shadow:0 0 14px rgba(255,45,61,.7)}
 .soonb{position:absolute;top:10px;right:10px;z-index:2;font-size:12px;font-weight:900;letter-spacing:.06em;padding:4px 11px;border-radius:999px;background:#ffd23d;color:#3a2a00;box-shadow:0 0 14px rgba(255,210,61,.7)}
