@@ -340,7 +340,19 @@ header.top{background:linear-gradient(90deg,#09246e,#0c0e26 55%,#281254);backdro
 .stage img{height:auto}
 .tree{aspect-ratio:420/580}
 .tree i{position:absolute;inset:0;background:url("img/xmas-tree.webp") center/100% 100% no-repeat}
-.tree i.g1{background-image:url("img/xmas-tree-g1.webp")}.tree i.g2{background-image:url("img/xmas-tree-g2.webp")}.tree i.g3{background-image:url("img/xmas-tree-g3.webp")}
+/* the bulbs throb like the SuperMax background: each colour group swells into a wide neon glow, then sinks */
+.tree i.g1,.tree i.g2,.tree i.g3{inset:-13.793% -19.048%;animation:throb 2.7s ease-in-out infinite}
+.tree i.g1{background-image:url("img/xmas-tree-n1.webp")}.tree i.g2{background-image:url("img/xmas-tree-n2.webp");animation-delay:-.9s}.tree i.g3{background-image:url("img/xmas-tree-n3.webp");animation-delay:-1.8s}
+@keyframes throb{0%,100%{opacity:1}50%{opacity:.04}}
+/* the coloured light the trees throw around them and on the snow */
+.aura{position:absolute;pointer-events:none;animation:aura 5.4s ease-in-out infinite}
+.aura.a{background:radial-gradient(closest-side,rgba(56,213,255,.9),rgba(43,108,255,.5) 45%,transparent)}
+.aura.b{background:radial-gradient(closest-side,rgba(255,79,216,.9),rgba(162,89,255,.55) 45%,transparent);animation-delay:-1.8s}
+.aura.c{background:radial-gradient(closest-side,rgba(61,255,162,.75),rgba(0,200,160,.4) 50%,transparent);animation-delay:-3.6s}
+.stage .aura{left:22%;top:-12%;width:57%;height:112%}
+.stage .aura.f{left:27%;top:78%;width:47%;height:17%}
+.xpair .aura{inset:-32% -55%;z-index:-1}
+@keyframes aura{0%,100%{opacity:1;transform:scale(1.06)}50%{opacity:.14;transform:scale(.84)}}
 .wa{animation:wave 1.5s ease-in-out infinite alternate}.wb{animation:wave 2.6s ease-in-out -1s infinite alternate}
 .no{animation:nod 3.4s ease-in-out infinite alternate}.no2{animation:nod 2.6s ease-in-out -1s infinite alternate}
 @keyframes wave{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
@@ -352,9 +364,17 @@ header.top{background:linear-gradient(90deg,#09246e,#0c0e26 55%,#281254);backdro
 .xsnow i:nth-child(1){background-image:radial-gradient(circle at 60px 80px,#fff 1.6px,transparent 2.4px),radial-gradient(circle at 210px 300px,#fff 1.3px,transparent 2px),radial-gradient(circle at 340px 150px,#fff 1.7px,transparent 2.5px),radial-gradient(circle at 130px 380px,#fff 1.2px,transparent 1.9px);opacity:.5}
 .xsnow i:nth-child(2){background-image:radial-gradient(circle at 110px 40px,#fff 2.5px,transparent 3.5px),radial-gradient(circle at 300px 240px,#fff 2.9px,transparent 4px),radial-gradient(circle at 30px 330px,#fff 2.2px,transparent 3.2px);opacity:.6;animation-duration:15s}
 @keyframes snow{to{transform:translate3d(0,420px,0)}}
+/* single snowflakes: they fall, sway and turn, each at its own speed; a few pass in front of the page */
+.flakes{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.flakes.near{z-index:15}
+.flakes i{position:absolute;top:-50px;animation:fall linear infinite}
+.flakes b{display:block;background:url("img/xmas-flake.svg") center/contain no-repeat;animation:sway ease-in-out infinite alternate}
+@keyframes fall{to{transform:translate3d(var(--w),calc(100vh + 100px),0)}}
+@keyframes sway{from{transform:translateX(-26px) rotate(-70deg)}to{transform:translateX(26px) rotate(110deg)}}
 .xmas #games{position:relative;padding-top:80px}
 .xmas #games .xgar{top:-10px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
-.xmas .xpair{display:block;position:absolute;bottom:-14px;width:128px}
+.xmas #games h2,.xmas #games .lead{position:relative;z-index:1}
+.xmas .xpair{display:block;z-index:0;position:absolute;bottom:-14px;width:128px}
 .xpair.l{left:0}.xpair.r{right:0}
 .xmas .final{position:relative;overflow:visible;padding-top:96px}
 .xmas .final .xgar{top:-8px;border-radius:30px 30px 0 0}
@@ -368,6 +388,21 @@ header.top{background:linear-gradient(90deg,#09246e,#0c0e26 55%,#281254);backdro
 <body>
 <div class="sky" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b><b></b></div>
 <div class="xsnow" aria-hidden="true"><i></i><i></i></div>
+<script>
+if (document.documentElement.classList.contains('xmas') && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const R = (a, b) => (a + Math.random() * (b - a)).toFixed(2);
+  const flakes = (cls, n, min, max) => {
+    const e = document.createElement('div'); e.className = cls; e.setAttribute('aria-hidden', 'true');
+    for (let k = 0; k < n; k++) {
+      const s = R(min, max), t = R(9, 15) * (max / s) ** .5;   // big flakes are closer, so they fall faster
+      e.innerHTML += `<i style="left:${R(-4, 100)}%;opacity:${R(.55, .95)};--w:${R(-70, 130)}px;animation-duration:${t.toFixed(2)}s;animation-delay:-${R(0, t)}s"><b style="width:${s}px;height:${s}px;animation-duration:${R(2.2, 4.4)}s;animation-delay:-${R(0, 4)}s"></b></i>`;
+    }
+    document.body.append(e);
+  };
+  const n = Math.min(30, Math.round(innerWidth / 45));
+  flakes('flakes', n, 9, 20); flakes('flakes near', Math.round(n / 4), 18, 28);
+}
+</script>
 
 <header class="top"><div class="wrap">
   <a class="brand" href="#"><img src="img/logo.png" alt="SuperMax logo"><span><b>SUPERMAX</b><i class="xhat" aria-hidden="true"></i><small>EARN MORE</small></span></a>
@@ -391,7 +426,7 @@ header.top{background:linear-gradient(90deg,#09246e,#0c0e26 55%,#281254);backdro
       <span class="pill">Mods · Sounds · Overlays · TTS · Songs</span><span class="pill">Zero extra apps</span>
     </div>
   </div>
-  <div class="featwrap"><div class="stage" aria-hidden="true"><div class="tree" style="left:29.91%;top:28.36%;width:20.17%"><i></i><i class="g1"></i><i class="g2"></i><i class="g3"></i></div><div class="tree" style="left:50.63%;top:28.36%;width:20.17%"><i></i><i class="g1"></i><i class="g2"></i><i class="g3"></i></div><img src="img/xmas-ground.webp" alt="" style="left:1.71%;top:52.24%;width:97.14%;transform-origin:49.71% 65.25%"><div class="tree" style="left:35.87%;top:5.97%;width:28.97%"><i></i><i class="g1"></i><i class="g2"></i><i class="g3"></i></div><img src="img/xmas-dbody.webp" alt="" style="left:73.79%;top:41.64%;width:14.07%;transform-origin:49.49% 96.04%"><img src="img/xmas-darmL.webp" alt="" class="wa" style="left:69.00%;top:38.66%;width:9.21%;transform-origin:73.72% 59.01%"><img src="img/xmas-darmR.webp" alt="" class="wb" style="left:83.64%;top:36.72%;width:11.43%;transform-origin:20.62% 67.89%"><img src="img/xmas-dhead.webp" alt="" class="no2" style="left:69.29%;top:0.00%;width:22.29%;transform-origin:52.95% 90.64%"><img src="img/xmas-dhead_b.webp" alt="" class="no2 bk2" style="left:69.29%;top:0.00%;width:22.29%;transform-origin:52.95% 90.64%"><img src="img/xmas-dscarf.webp" alt="" class="no2" style="left:74.07%;top:40.30%;width:13.64%;transform-origin:50.00% 100.00%"><img src="img/xmas-sbody.webp" alt="" style="left:8.00%;top:39.40%;width:22.07%;transform-origin:50.58% 93.74%"><img src="img/xmas-sarmR.webp" alt="" class="wb" style="left:22.79%;top:29.10%;width:13.57%;transform-origin:19.84% 64.33%"><img src="img/xmas-sarmL.webp" alt="" class="wa" style="left:2.14%;top:33.88%;width:13.07%;transform-origin:79.56% 50.56%"><img src="img/xmas-shead.webp" alt="" class="no" style="left:8.93%;top:2.24%;width:23.21%;transform-origin:42.62% 65.53%"><img src="img/xmas-shead_b.webp" alt="" class="no bk" style="left:8.93%;top:2.24%;width:23.21%;transform-origin:42.62% 65.53%"><img src="img/xmas-gift0.webp" alt="" style="left:4.71%;top:65.82%;width:10.29%;transform-origin:50.00% 89.32%"><img src="img/xmas-gift1.webp" alt="" style="left:13.64%;top:74.18%;width:8.93%;transform-origin:50.88% 88.40%"><img src="img/xmas-gift2.webp" alt="" style="left:85.07%;top:64.48%;width:10.64%;transform-origin:50.34% 89.88%"><img src="img/xmas-gift4.webp" alt="" style="left:78.93%;top:78.21%;width:6.07%;transform-origin:49.18% 87.53%"></div>
+  <div class="featwrap"><div class="stage" aria-hidden="true"><div class="aura a"></div><div class="aura b"></div><div class="aura c"></div><div class="tree" style="left:29.91%;top:28.36%;width:20.17%"><i></i><i class="g1"></i><i class="g2"></i><i class="g3"></i></div><div class="tree" style="left:50.63%;top:28.36%;width:20.17%"><i></i><i class="g1"></i><i class="g2"></i><i class="g3"></i></div><img src="img/xmas-ground.webp" alt="" style="left:1.71%;top:52.24%;width:97.14%;transform-origin:49.71% 65.25%"><div class="tree" style="left:35.87%;top:5.97%;width:28.97%"><i></i><i class="g1"></i><i class="g2"></i><i class="g3"></i></div><div class="aura a f"></div><div class="aura b f"></div><div class="aura c f"></div><img src="img/xmas-dbody.webp" alt="" style="left:73.79%;top:41.64%;width:14.07%;transform-origin:49.49% 96.04%"><img src="img/xmas-darmL.webp" alt="" class="wa" style="left:69.00%;top:38.66%;width:9.21%;transform-origin:73.72% 59.01%"><img src="img/xmas-darmR.webp" alt="" class="wb" style="left:83.64%;top:36.72%;width:11.43%;transform-origin:20.62% 67.89%"><img src="img/xmas-dhead.webp" alt="" class="no2" style="left:69.29%;top:0.00%;width:22.29%;transform-origin:52.95% 90.64%"><img src="img/xmas-dhead_b.webp" alt="" class="no2 bk2" style="left:69.29%;top:0.00%;width:22.29%;transform-origin:52.95% 90.64%"><img src="img/xmas-dscarf.webp" alt="" class="no2" style="left:74.07%;top:40.30%;width:13.64%;transform-origin:50.00% 100.00%"><img src="img/xmas-sbody.webp" alt="" style="left:8.00%;top:39.40%;width:22.07%;transform-origin:50.58% 93.74%"><img src="img/xmas-sarmR.webp" alt="" class="wb" style="left:22.79%;top:29.10%;width:13.57%;transform-origin:19.84% 64.33%"><img src="img/xmas-sarmL.webp" alt="" class="wa" style="left:2.14%;top:33.88%;width:13.07%;transform-origin:79.56% 50.56%"><img src="img/xmas-shead.webp" alt="" class="no" style="left:8.93%;top:2.24%;width:23.21%;transform-origin:42.62% 65.53%"><img src="img/xmas-shead_b.webp" alt="" class="no bk" style="left:8.93%;top:2.24%;width:23.21%;transform-origin:42.62% 65.53%"><img src="img/xmas-gift0.webp" alt="" style="left:4.71%;top:65.82%;width:10.29%;transform-origin:50.00% 89.32%"><img src="img/xmas-gift1.webp" alt="" style="left:13.64%;top:74.18%;width:8.93%;transform-origin:50.88% 88.40%"><img src="img/xmas-gift2.webp" alt="" style="left:85.07%;top:64.48%;width:10.64%;transform-origin:50.34% 89.88%"><img src="img/xmas-gift4.webp" alt="" style="left:78.93%;top:78.21%;width:6.07%;transform-origin:49.18% 87.53%"></div>
   <a class="feat" id="feat" href="#games"></a></div>
 </div></div>
 
@@ -434,7 +469,7 @@ header.top{background:linear-gradient(90deg,#09246e,#0c0e26 55%,#281254);backdro
       <span class="freetag">FREE</span>
     </div>
   </div>
-  <div class="h" id="games"><div class="xgar" aria-hidden="true"><i></i><i class="g1"></i><i class="g2"></i><i class="g3"></i></div><div class="tree xpair l" aria-hidden="true"><i></i><i class="g1"></i><i class="g2"></i><i class="g3"></i></div><div class="tree xpair r" aria-hidden="true"><i></i><i class="g1"></i><i class="g2"></i><i class="g3"></i></div><h2>24 games your viewers can control</h2><p class="lead">Steam games need your own copy. SuperMax exclusives come with the app.</p></div>
+  <div class="h" id="games"><div class="xgar" aria-hidden="true"><i></i><i class="g1"></i><i class="g2"></i><i class="g3"></i></div><div class="tree xpair l" aria-hidden="true"><div class="aura a"></div><div class="aura b"></div><div class="aura c"></div><i></i><i class="g1"></i><i class="g2"></i><i class="g3"></i></div><div class="tree xpair r" aria-hidden="true"><div class="aura a"></div><div class="aura b"></div><div class="aura c"></div><i></i><i class="g1"></i><i class="g2"></i><i class="g3"></i></div><h2>24 games your viewers can control</h2><p class="lead">Steam games need your own copy. SuperMax exclusives come with the app.</p></div>
   <div class="grid games" id="gameGrid"></div>
   <div class="h" style="margin-top:70px"><h2>And everything else. <span class="rgbtxt">Built in.</span></h2></div>
   <div class="grid minis">
