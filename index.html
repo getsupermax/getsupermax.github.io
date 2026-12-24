@@ -117,6 +117,8 @@ h2{font-size:clamp(30px,4.6vw,48px);line-height:1.05;font-weight:900;letter-spac
 .cover strong{position:relative;font-size:clamp(22px,2.6vw,28px);font-weight:900;line-height:1.05;letter-spacing:-.01em;text-shadow:0 0 18px rgba(255,255,255,.55),0 2px 0 rgba(0,0,0,.3)}
 .cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .badge{position:absolute;top:10px;left:10px;z-index:2;font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:999px;background:rgba(6,11,28,.8);border:1px solid var(--line)}
+/* Robo Sweep: its logo sits at the top, so the label goes to the bottom */
+.cover:has(img[src$="robosweep.jpg"]) .badge{top:auto;bottom:10px}
 .badge.free{color:var(--up)}
 .newb{position:absolute;top:10px;right:10px;z-index:2;font-size:12px;font-weight:900;letter-spacing:.06em;padding:4px 11px;border-radius:999px;background:#ff2d3d;color:#fff;box-shadow:0 0 14px rgba(255,45,61,.7)}
 .soonb{position:absolute;top:10px;right:10px;z-index:2;font-size:12px;font-weight:900;letter-spacing:.06em;padding:4px 11px;border-radius:999px;background:#ffd23d;color:#3a2a00;box-shadow:0 0 14px rgba(255,210,61,.7)}
@@ -613,9 +615,7 @@ const GAMES = [
  {t:"One More Lawn", s:"5378110", c:"img/onemorelawn.jpg", h:[110,160], d:"Mow the lawn while your viewers grow it back, speed you up, slow you down and throw chaos at you.", fx:["Grow grass","Mow","Jail","Reset"]},
  {t:"Kotamon", s:"4294490", c:"img/kotamon.jpg", h:[50,0], d:"Hunt for rare cards while your viewers send money, items and chaos your way.", fx:["Give money","Items","Chaos","Reset"]},
  {t:"Beat Bounce", s:"3669900", c:"img/beatbounce.jpg", h:[280,190], d:"A music marble game where gifts change the beat, the speed and the bounce live.", fx:["Speed up","Slow down","Chaos"]},
- {t:"Summer for Ant", s:"5162770", h:[45,100], d:"Help the ant colony through summer while chat sends food, danger and surprises.", fx:["Food","Danger","Reset"]},
  {t:"Robo Sweep", own:1, c:"img/robosweep.jpg", h:[200,260], d:"Your cleaning robot works while chat makes the mess bigger, boosts your bot or sabotages it.", fx:["Add mess","Boost","Jail","Reset"]},
- {t:"Marble Shine", own:1, c:"img/marbleshine.jpg", h:[260,310], d:"Polish the marble while chat dirties it again, sends helpers and triggers resets.", fx:["Add dirt","Helpers","Jail","Reset"]},
  {t:"Drink the Ocean", c:"img/drinktheocean.webp", h:[190,215], web:1, d:"Drain the ocean while chat pours it back in, hands out upgrades and sends surprises.", fx:["Add water","Upgrades","Jail","Reset"]},
  {t:"Every Last Grain", c:"img/everylastgrain.webp", h:[40,20], web:1, d:"Clear every last grain while viewers pile more on, give you tools and money or reset your progress.", fx:["Add grains","Tools","Money","Reset"]},
  {t:"Paint the Town", s:"5569910", c:"img/paintthetown.jpg", h:[330,170], d:"Paint the town while chat splashes colours, helps you finish or wipes the walls clean.", fx:["Paint","Wipe","Jail","Reset"]},
