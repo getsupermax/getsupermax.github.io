@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google-site-verification" content="YdViNmEPJjmP_SHf-bMa9aNrRiQS5FILifFVNvhCMv4" />
 <title>SuperMax – All-in-One TikTok LIVE App: Game Mods, Overlays, TTS, Song Requests</title>
-<meta name="claude:search" content="Marketing website for SuperMax, a Windows app that lets TikTok LIVE viewers control PC games with gifts, likes and follows. Dark neon landing page with glowing RGB buttons, glass feature cards, setup steps, a grid of 23 supported games, pricing and FAQ.">
+<meta name="claude:search" content="Marketing website for SuperMax, a Windows app that lets TikTok LIVE viewers control PC games with gifts, likes and follows. Dark neon landing page with glowing RGB buttons, glass feature cards, setup steps, a grid of 24 supported games, pricing and FAQ.">
 <meta name="description" content="The all-in-one TikTok LIVE app for PC. Gift-controlled game mods, gift sound effects, overlays, 336 AI voices, Spotify song requests, live feed and leaderboard. No TikFinity, no OBS, no extra apps.">
 <meta name="keywords" content="TikTok LIVE games, TikTok interactive games, TikTok gift games, TikTok live mods, interactive streaming, SuperMax">
 <link rel="canonical" href="https://getsupermax.github.io/">
@@ -223,7 +223,7 @@ header.top{border-bottom:0}
 .fxl li{color:var(--mid);font-size:14.5px;line-height:1.45}
 .fxl b{display:block;color:var(--ink);font-size:15.5px}
 .long .get{margin-top:28px}
-@media(max-width:900px){.hero{padding-top:24px}.hero .split{grid-template-columns:1fr}.feat{order:-1}.long .two{grid-template-columns:1fr}}
+@media(max-width:900px){.hero{padding-top:24px}.hero .split{grid-template-columns:1fr}.long .two{grid-template-columns:1fr}}
 .pill{border-color:var(--line);box-shadow:none}
 .free{text-align:center;margin:0 auto 44px;padding:34px 20px;border-radius:30px;border:2px solid rgba(61,255,162,.55);background:radial-gradient(500px 200px at 50% 0,rgba(61,255,162,.22),transparent),rgba(6,11,28,.55)}
 .fbig{font-size:clamp(40px,7vw,78px);font-weight:900;letter-spacing:-.03em;line-height:1}
@@ -309,20 +309,74 @@ header.top{border-bottom:0}
 @media(max-width:900px){.hero .split{grid-template-columns:1fr}.feat{margin:0}}
 @media(max-width:860px){nav{display:none}}
 @media(max-width:600px){header .btnwrap{display:none}.btn.dl{min-height:44px;padding:0 18px;font-size:15px}.brand small{display:none}.hero{padding-top:50px}.ring{width:150px;height:150px}.ring img{width:116px;height:116px}.float{display:none}section{padding:60px 0}}
+/* ── smooth scrolling: nothing here repaints while the page moves ── */
+.sky i{filter:none;mix-blend-mode:normal;animation:none;opacity:.8}
+.sky i:nth-child(1){background:radial-gradient(closest-side,#2b6cff,transparent)}
+.sky i:nth-child(2){background:radial-gradient(closest-side,#a259ff,transparent)}
+.sky i:nth-child(3){background:radial-gradient(closest-side,#3dffa2,transparent);opacity:.32}
+.sky i:nth-child(4){background:radial-gradient(closest-side,#ffd23d,transparent);opacity:.18}
+.card,.pill,details,.float{backdrop-filter:none;-webkit-backdrop-filter:none}
+header.top{background:linear-gradient(90deg,#09246e,#0c0e26 55%,#281254);backdrop-filter:none;-webkit-backdrop-filter:none}
+.idle,.idle *,.idle::before,.idle::after,.idle *::before,.idle *::after{animation-play-state:paused!important}
+/* every demo message keeps its full space, so typing one never moves the page */
+.keep{display:grid}
+.keep>*{grid-area:1/1}
+.keep>.gh{visibility:hidden}
+
+/* ── Christmas look, 1 December to 6 January (class "xmas" on <html>) ── */
+.xgar,.xhat,.stage,.xsnow,.xpair{display:none}
+.xmas .xgar{display:block;position:absolute;left:0;right:0;height:66px;z-index:3;pointer-events:none;overflow:hidden}
+.xgar i{position:absolute;inset:0;background:url("img/xmas-garland.webp") calc(50% + 88px) 0/176px 66px repeat-x}
+.xgar i.g1{background-image:url("img/xmas-garland-g1.webp")}.xgar i.g2{background-image:url("img/xmas-garland-g2.webp")}.xgar i.g3{background-image:url("img/xmas-garland-g3.webp")}
+.g1{animation:xtw 2.4s ease-in-out infinite}.g2{animation:xtw 2.4s ease-in-out -.8s infinite}.g3{animation:xtw 2.4s ease-in-out -1.6s infinite}
+@keyframes xtw{0%,100%{opacity:1}50%{opacity:.18}}
+.xmas .hero{position:relative;padding-top:92px}
+.xmas .hero>.xgar{top:-1px}
+.xmas .brand span{position:relative}
+.xmas .xhat{display:block;position:absolute;left:104px;top:-19px;width:40px;height:31px;background:url("img/xmas-hat.webp") center/contain no-repeat;transform:rotate(14deg);transform-origin:30% 90%;animation:xhat 5s ease-in-out infinite;pointer-events:none}
+@keyframes xhat{0%,72%,100%{transform:rotate(14deg)}78%{transform:rotate(8deg) translateY(-1px)}85%{transform:rotate(18deg)}92%{transform:rotate(12deg)}}
+.xmas .stage{display:block;position:relative;z-index:4;width:88%;aspect-ratio:1400/670;margin:-30px auto -26px;pointer-events:none}
+.stage>*{position:absolute;display:block}
+.stage img{height:auto}
+.tree{aspect-ratio:420/580}
+.tree i{position:absolute;inset:0;background:url("img/xmas-tree.webp") center/100% 100% no-repeat}
+.tree i.g1{background-image:url("img/xmas-tree-g1.webp")}.tree i.g2{background-image:url("img/xmas-tree-g2.webp")}.tree i.g3{background-image:url("img/xmas-tree-g3.webp")}
+.wa{animation:wave 1.5s ease-in-out infinite alternate}.wb{animation:wave 2.6s ease-in-out -1s infinite alternate}
+.no{animation:nod 3.4s ease-in-out infinite alternate}.no2{animation:nod 2.6s ease-in-out -1s infinite alternate}
+@keyframes wave{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+@keyframes nod{from{transform:rotate(-2.6deg)}to{transform:rotate(2.6deg)}}
+.bk{animation:nod 3.4s ease-in-out infinite alternate,blink 4.3s step-end infinite}.bk2{animation:nod 2.6s ease-in-out -1s infinite alternate,blink 5.1s step-end -2s infinite}
+@keyframes blink{0%,100%{opacity:0}94%{opacity:1}97.5%{opacity:0}}
+.xmas .xsnow{display:block;position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.xsnow i{position:absolute;left:0;right:0;top:-420px;bottom:0;background-size:420px 420px;animation:snow 26s linear infinite}
+.xsnow i:nth-child(1){background-image:radial-gradient(circle at 60px 80px,#fff 1.6px,transparent 2.4px),radial-gradient(circle at 210px 300px,#fff 1.3px,transparent 2px),radial-gradient(circle at 340px 150px,#fff 1.7px,transparent 2.5px),radial-gradient(circle at 130px 380px,#fff 1.2px,transparent 1.9px);opacity:.5}
+.xsnow i:nth-child(2){background-image:radial-gradient(circle at 110px 40px,#fff 2.5px,transparent 3.5px),radial-gradient(circle at 300px 240px,#fff 2.9px,transparent 4px),radial-gradient(circle at 30px 330px,#fff 2.2px,transparent 3.2px);opacity:.6;animation-duration:15s}
+@keyframes snow{to{transform:translate3d(0,420px,0)}}
+.xmas #games{position:relative;padding-top:80px}
+.xmas #games .xgar{top:-10px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.xmas .xpair{display:block;position:absolute;bottom:-14px;width:128px}
+.xpair.l{left:0}.xpair.r{right:0}
+.xmas .final{position:relative;overflow:visible;padding-top:96px}
+.xmas .final .xgar{top:-8px;border-radius:30px 30px 0 0}
+@media(max-width:1000px){.xmas .xpair{display:none}}
+@media(max-width:600px){.xmas .xhat{left:97px;top:-15px;width:34px;height:26px}}
+@media(max-width:900px){.xmas .hero{padding-top:78px}.xmas .stage{margin:0 auto -16px}.featwrap{order:-1}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script>{ const d = new Date(), m = d.getMonth(); if (m === 11 || (m === 0 && d.getDate() <= 6)) document.documentElement.classList.add('xmas'); }</script>
 </head>
 <body>
 <div class="sky" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b><b></b></div>
+<div class="xsnow" aria-hidden="true"><i></i><i></i></div>
 
 <header class="top"><div class="wrap">
-  <a class="brand" href="#"><img src="img/logo.png" alt="SuperMax logo"><span><b>SUPERMAX</b><small>EARN MORE</small></span></a>
+  <a class="brand" href="#"><img src="img/logo.png" alt="SuperMax logo"><span><b>SUPERMAX</b><i class="xhat" aria-hidden="true"></i><small>EARN MORE</small></span></a>
   <nav><a href="#what">Features</a><a href="#how">How it works</a><a href="#games">Games</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
   <span class="run btnwrap"><a class="btn sm glass" href="https://getsupermax.gumroad.com/l/supermax"><span class="rgbtxt">Get Pro</span></a></span>
   <span class="run"><a class="btn dl" href="https://github.com/khan93709/supermax-releases/releases/latest/download/SuperMax-Setup.exe"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 20h16"/></svg>Download</a></span>
 </div></header>
 
-<div class="hero"><div class="wrap split">
+<div class="hero"><div class="xgar" aria-hidden="true"><i></i><i class="g1"></i><i class="g2"></i><i class="g3"></i></div><div class="wrap split">
   <div>
     <div class="kick"><span class="ring"><img src="img/logo.png" alt="SuperMax"></span>The TikTok LIVE game app for PC</div>
     <h1>Let your <span class="rgbtxt">TikTok LIVE</span> play your games</h1>
@@ -333,11 +387,12 @@ header.top{border-bottom:0}
     </div>
     <div class="note">Windows 10 / 11 · Free updates · Cancel any time</div>
     <div class="stats">
-      <span class="pill"><span class="d"></span>23 games and counting</span>
+      <span class="pill"><span class="d"></span>24 games and counting</span>
       <span class="pill">Mods · Sounds · Overlays · TTS · Songs</span><span class="pill">Zero extra apps</span>
     </div>
   </div>
-  <a class="feat" id="feat" href="#games"></a>
+  <div class="featwrap"><div class="stage" aria-hidden="true"><div class="tree" style="left:29.91%;top:28.36%;width:20.17%"><i></i><i class="g1"></i><i class="g2"></i><i class="g3"></i></div><div class="tree" style="left:50.63%;top:28.36%;width:20.17%"><i></i><i class="g1"></i><i class="g2"></i><i class="g3"></i></div><img src="img/xmas-ground.webp" alt="" style="left:1.71%;top:52.24%;width:97.14%;transform-origin:49.71% 65.25%"><div class="tree" style="left:35.87%;top:5.97%;width:28.97%"><i></i><i class="g1"></i><i class="g2"></i><i class="g3"></i></div><img src="img/xmas-dbody.webp" alt="" style="left:73.79%;top:41.64%;width:14.07%;transform-origin:49.49% 96.04%"><img src="img/xmas-darmL.webp" alt="" class="wa" style="left:69.00%;top:38.66%;width:9.21%;transform-origin:73.72% 59.01%"><img src="img/xmas-darmR.webp" alt="" class="wb" style="left:83.64%;top:36.72%;width:11.43%;transform-origin:20.62% 67.89%"><img src="img/xmas-dhead.webp" alt="" class="no2" style="left:69.29%;top:0.00%;width:22.29%;transform-origin:52.95% 90.64%"><img src="img/xmas-dhead_b.webp" alt="" class="no2 bk2" style="left:69.29%;top:0.00%;width:22.29%;transform-origin:52.95% 90.64%"><img src="img/xmas-dscarf.webp" alt="" class="no2" style="left:74.07%;top:40.30%;width:13.64%;transform-origin:50.00% 100.00%"><img src="img/xmas-sbody.webp" alt="" style="left:8.00%;top:39.40%;width:22.07%;transform-origin:50.58% 93.74%"><img src="img/xmas-sarmR.webp" alt="" class="wb" style="left:22.79%;top:29.10%;width:13.57%;transform-origin:19.84% 64.33%"><img src="img/xmas-sarmL.webp" alt="" class="wa" style="left:2.14%;top:33.88%;width:13.07%;transform-origin:79.56% 50.56%"><img src="img/xmas-shead.webp" alt="" class="no" style="left:8.93%;top:2.24%;width:23.21%;transform-origin:42.62% 65.53%"><img src="img/xmas-shead_b.webp" alt="" class="no bk" style="left:8.93%;top:2.24%;width:23.21%;transform-origin:42.62% 65.53%"><img src="img/xmas-gift0.webp" alt="" style="left:4.71%;top:65.82%;width:10.29%;transform-origin:50.00% 89.32%"><img src="img/xmas-gift1.webp" alt="" style="left:13.64%;top:74.18%;width:8.93%;transform-origin:50.88% 88.40%"><img src="img/xmas-gift2.webp" alt="" style="left:85.07%;top:64.48%;width:10.64%;transform-origin:50.34% 89.88%"><img src="img/xmas-gift4.webp" alt="" style="left:78.93%;top:78.21%;width:6.07%;transform-origin:49.18% 87.53%"></div>
+  <a class="feat" id="feat" href="#games"></a></div>
 </div></div>
 
 <section id="what"><div class="wrap">
@@ -373,13 +428,13 @@ header.top{border-bottom:0}
     <div class="tt">
       <div class="tthead"><b>Your chat is being read aloud</b><span class="ttv">336 voices</span><span class="ttok">&#10003; Reading chat aloud</span></div>
       <div class="ttbody">
-        <div class="ttmsg"><div class="ttav" id="ttAv">J</div><div><div class="ttn" id="ttN">@jonezy</div><div class="ttx" id="ttX"></div></div></div>
-        <div class="ttvoice"><span class="ttspk">&#128266;</span><span id="ttV">Granny Rose &middot; character</span><div class="ttwave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        <div class="ttmsg"><div class="ttav" id="ttAv">J</div><div><div class="ttn" id="ttN">@jonezy</div><div class="keep" id="ttKeep"><div class="ttx" id="ttX"></div></div></div></div>
+        <div class="ttvoice"><span class="ttspk">&#128266;</span><span class="keep" id="ttvKeep"><span id="ttV">Granny Rose &middot; character</span></span><div class="ttwave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
       </div>
       <span class="freetag">FREE</span>
     </div>
   </div>
-  <div class="h" id="games"><h2>23 games your viewers can control</h2><p class="lead">Steam games need your own copy. SuperMax exclusives come with the app.</p></div>
+  <div class="h" id="games"><div class="xgar" aria-hidden="true"><i></i><i class="g1"></i><i class="g2"></i><i class="g3"></i></div><div class="tree xpair l" aria-hidden="true"><i></i><i class="g1"></i><i class="g2"></i><i class="g3"></i></div><div class="tree xpair r" aria-hidden="true"><i></i><i class="g1"></i><i class="g2"></i><i class="g3"></i></div><h2>24 games your viewers can control</h2><p class="lead">Steam games need your own copy. SuperMax exclusives come with the app.</p></div>
   <div class="grid games" id="gameGrid"></div>
   <div class="h" style="margin-top:70px"><h2>And everything else. <span class="rgbtxt">Built in.</span></h2></div>
   <div class="grid minis">
@@ -434,7 +489,7 @@ header.top{border-bottom:0}
     <div class="amt"><b id="proPrice" style="font-weight:900">$9.99+</b><span> / month</span></div>
     <ul>
       <li>Everything in Free, plus:</li>
-      <li>All 23 interactive games, plus every new one we add</li>
+      <li>All 24 interactive games, plus every new one we add</li>
       <li>Map any gift, like, follow or share to any game effect</li>
       <li>One-click mod installs and automatic mod updates</li>
       <li>Use on up to 2 PCs</li>
@@ -459,7 +514,7 @@ header.top{border-bottom:0}
 </div></section>
 
 <section><div class="wrap">
-  <div class="final">
+  <div class="final"><div class="xgar" aria-hidden="true"><i></i><i class="g1"></i><i class="g2"></i><i class="g3"></i></div>
     <h2>Ready to turn your LIVE into a game?</h2>
     <p class="lead" style="margin-bottom:32px">Download SuperMax, grab your key, and go live in minutes.</p>
     <div class="cta">
@@ -481,6 +536,13 @@ const ST = 'https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/'
 // NEWEST GAME FIRST. The first game here without soon:1 is the big front-page feature and the only one with the red NEW badge,
 // so adding a new game on top moves both to it. Give every new game: id (its link), hook (front page line), praise, about, list ([effect, what it does]).
 const GAMES = [
+ {t:"Winter Whiskers", id:"winter-whiskers", s:"4484810", c:"img/winterwhiskers.jpg", h:[210,265], d:"Vacuum a whole snowed-in town clean while chat buries it again, sends dump trucks and snowmen, and spins Santa's Lucky Wheel.",
+  fx:["Add snow","Remove snow","Lucky Wheel","Snow truck","Snowman attack","Freeze","Jail","Reset"],
+  hook:"A cosy town, 100,000 snow to clear, and a chat that keeps burying it. Trucks, snowmen and Santa's Lucky Wheel are one gift away.",
+  praise:"The perfect winter game for your LIVE. It is cute, it is cosy, and it turns into total chaos the second a gift lands.",
+  about:["You play Milo and clean a snow-covered town with your vacuum. A full map holds 100,000 snow, and the counter on screen shows how much is left. Your viewers decide if it goes down or up.",
+   "Bring the counter to 0 and a 15 second countdown starts. Hold it and you win. Then go on to the next area or play the same one again. There are four to clean: the neighborhood, the park, the market square and the docks."],
+  list:[["Lucky Wheel","Santa's wheel lands on 2X to 20X and multiplies every effect for a minute."],["Add snow","Snow lands on the whole map at once. No limit."],["Remove snow","A ring of steam melts exactly that much."],["Snow drop truck","A dump truck drives in and tips its snow in front of Milo."],["Sweeper truck","Races through and takes snow away with it."],["Blizzard","Wind pushes Milo around and the view turns white."],["Ice floor","The whole ground gets slippery."],["Snowball rain","Snowballs fall from the sky and add snow."],["Giant snowball","Rolls at Milo with the gifter's name on it."],["Snowman attack","Snowmen with the gifter's name hop after Milo."],["Freeze and jail","Milo turns to ice, or gets locked in a yarn cage."],["Tiny Milo","He shrinks, and so does his vacuum."],["Upside-down controls","Left is right and forward is back."],["Vacuum tricks","A full bag, a vacuum that blows backwards, or a random tool."],["Helper Milo","A second Milo with the gifter's name cleans along."],["Steam blast, mega vacuum, super speed","Big help when the snow gets too deep."],["Random outfit","A new hat, sweater and fur colour for a while."],["Reset and Save","A big timer fills the whole map again, unless someone saves you."]]},
  {t:"Scary Elevator", id:"scary-elevator", c:"img/scaryelevator.jpg", h:[10,25], web:1, d:"Ride down 500 floors, save the people and shut the door on the monsters, while chat sends the elevator up and down and puts its own names on whatever is waiting outside.",
   fx:["Add floors","Send monsters","Boss monster","Door stuck open","Lights out","Upside down","Reset"],
   hook:"500 floors down. Every monster at the door carries a viewer's name. Save the people, shut the door, and hope nobody sends the boss.",
@@ -546,18 +608,22 @@ document.querySelectorAll('.game .full').forEach((b) => b.addEventListener('clic
   const card = b.closest('.game'); show(card, !card.classList.contains('open')); card.scrollIntoView({block: 'start'});
 }));
 // a link like /#scary-elevator goes to that game and opens its details
-const openFromLink = () => {
+const openFromLink = (behavior) => {
   const card = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
-  if (card && card.classList.contains('game') && card.querySelector('.long')) { show(card, true); card.scrollIntoView({block: 'start'}); }
+  if (card && card.classList.contains('game') && card.querySelector('.long')) { show(card, true); card.scrollIntoView({block: 'start', behavior}); }
 };
 const feat = document.getElementById('feat');
 feat.href = '#' + (NEWEST.id || 'games');
 feat.innerHTML = `<div class="top1"><span class="rednew">NEW</span><span>New game supported</span></div>
   <img src="${esc(NEWEST.c || ST + NEWEST.s + '/header.jpg')}" alt="${esc(NEWEST.t)} in SuperMax">
   <div class="in"><div class="nm">${esc(NEWEST.t)}<span class="kind${NEWEST.s ? ' steam' : ''}">${NEWEST.s ? 'Steam game' : 'SuperMax exclusive'}</span></div><p>${esc(NEWEST.hook || NEWEST.d)}</p><div class="go">See the game and all its effects</div></div>`;
-feat.addEventListener('click', () => { if (location.hash === feat.hash) setTimeout(openFromLink); });
-addEventListener('hashchange', openFromLink);
-openFromLink();
+// the click does not change the address, so reloading the page later never jumps back to the game
+feat.addEventListener('click', (e) => {
+  const card = document.getElementById(NEWEST.id);
+  if (card && card.querySelector('.long')) { e.preventDefault(); show(card, true); card.scrollIntoView({block: 'start'}); }
+});
+addEventListener('hashchange', () => openFromLink('smooth'));
+openFromLink('instant');
 document.getElementById('yr').textContent = new Date().getFullYear();
 }
 {
@@ -584,6 +650,8 @@ setInterval(() => {
 
 const MSGS = [['jonezy','J','Granny Rose · character','yo this stream is insane!!'],['zara.plays','Z','Aria · natural','play my song next please'],['big_tom','B','Deep Boss · character','who sent the lion?? LEGEND'],['mango_live','M','Guy · natural','gg that jail was hilarious']];
 let mi = 0;
+const ghosts = (id, cls, i) => { $(id).insertAdjacentHTML('beforeend', MSGS.map((m) => `<span class="gh ${cls}" aria-hidden="true">${m[i]}</span>`).join('')); };
+ghosts('ttKeep', 'ttx', 3); ghosts('ttvKeep', '', 2);
 function speak() {
   const m = MSGS[mi++ % MSGS.length], tt = document.querySelector('.tt');
   $('ttN').textContent = '@' + m[0]; $('ttAv').textContent = m[1]; $('ttV').textContent = m[2]; $('ttX').textContent = '';
@@ -591,6 +659,9 @@ function speak() {
   const iv = setInterval(() => { $('ttX').textContent = m[3].slice(0, ++k); if (k >= m[3].length) { clearInterval(iv); setTimeout(() => { tt.classList.remove('talk'); setTimeout(speak, 900); }, 1200); } }, 55);
 }
 speak();
+// animations stop while they are off screen, so scrolling stays smooth
+const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('idle', !e.isIntersecting)), {rootMargin: '100px'});
+document.querySelectorAll('.np, .tt, .run, .rgbtxt, .ring, .xgar, .stage, .xpair, .feat').forEach((e) => io.observe(e));
 }
 fetch('https://supermax-license.siriuscontrol.workers.dev/price').then((r) => r.json()).then((d) => { if (d && d.ok && +d.price > 0) document.getElementById('proPrice').textContent = (d.currency === 'USD' ? '$' : d.currency + ' ') + d.price.replace(/\.00$/, '') + '+'; }).catch(() => {});
 </script>
