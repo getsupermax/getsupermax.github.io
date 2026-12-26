@@ -205,6 +205,9 @@ header.top{border-bottom:0}
 @keyframes newglow{0%,100%{box-shadow:0 0 0 0 rgba(255,45,61,.7)}60%{box-shadow:0 0 0 12px rgba(255,45,61,0)}}
 .feats{display:grid;grid-template-columns:1fr 1fr;gap:16px}.feats #feat{grid-column:1/-1}
 .media{position:relative}.media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}.media video.on{opacity:1}
+.media img.vid,.cover img.vid{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;opacity:0;transition:opacity .6s}.media img.vid.on,.cover img.vid.on{opacity:1}
+.cover video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}.cover video.on{opacity:1}
+.vplay{position:absolute;left:12px;bottom:12px;z-index:3;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:#d91627;color:#fff;font:800 15px/1 inherit;font-family:inherit;cursor:pointer}.cover .vplay{left:auto;right:12px}
 .feat img{display:block;width:100%;aspect-ratio:460/215;object-fit:cover}
 .mini{border-radius:20px;display:flex;flex-direction:column}.feats .mini .rednew{position:absolute;bottom:10px;right:10px;z-index:2;font-size:13px;padding:6px 11px}
 .feats .mini .in{padding:12px 14px 14px;display:flex;flex-direction:column;gap:12px;flex:1}.feats .mini .nm{font-size:clamp(17px,1.5vw,21px)}.mini .kind{font-size:11.5px;padding:3px 9px}.feats .mini .go{min-height:42px;font-size:14.5px;margin-top:auto}
@@ -586,8 +589,8 @@ const GAMES = [
   hook:"10 nights, 50 stops each, and not everyone at the bus stop is human. The monster at your door carries a viewer's name and picture.",
   praise:"Dark streets, rain on the glass and a claw in the door. Everyone watching wants to know who gets on next, and your viewers can be the monster, the boss or a passenger.",
   about:["You drive the last bus through the rain. At every stop you look at who is waiting: let the humans in and close the door on the monsters. The rusty sign above the door counts the stops that are left, and your viewers push it up or down.",
-   "Each of the 10 nights has 50 stops and people to pick up. Bring the sign to 0 and hold it through a 15 second countdown to finish the night. If a monster gets you, you go 10 stops back. Get through night 10 and you win."],
-  list:[["Add stops","The doors slam and the bus races back while the sign counts every stop. No limit."],["Remove stops","The bus races forward by exactly that many stops, down to 0."],["Slide back","The doors are torn open and slam shut, then the bus races backward."],["Express","The doors slam and the bus races forward."],["Send monsters","One after another, up to 4 at the same stop, with the gifter's name and picture."],["A runner","A monster runs straight at the open door."],["The invisible one","You only see its claw footprints on the wet street."],["The relief","A driver comes to take over, with no face under the cap."],["Person walks in","A normal passenger with the viewer's name and picture. Works with comments too."],["Something strange","One of the game's strange encounters waits at the next stop."],["Rush hour","The next stops come very fast."],["Monster party","Only monsters for a while, all different."],["Boss monster","Spam the DRIVE button before it reaches the door."],["More or fewer people","Changes how many people you must pick up this night."],["Door stuck open","The door won't close and the monsters keep coming."],["Jam the door","A monster comes and the door needs many presses to close."],["Free the door","Fixes a stuck or jammed door at once."],["Knock knock","Loud banging on the bus with the gifter's name."],["Cut the lights","It goes dark and a fast monster comes at once."],["Fog","Hard to see who is coming."],["Upside down","The whole bus hangs upside down for a while."],["Reset and Save","A huge monster waits at the open door. Without a Save, the game starts again at night 1."]]},
+   "Each of the 10 nights has a different old bus, 50 stops and people to pick up. Bring the sign to 0 and hold it through a 15 second countdown to finish the night. If a monster gets you, you go 10 stops back. Get through night 10 and you win."],
+  list:[["Add stops","The doors slam and the bus races back while the sign counts every stop. No limit."],["Remove stops","The bus races forward by exactly that many stops, down to 0."],["Slide back","The doors are torn open and slam shut, then the bus races backward."],["Express","The doors slam and the bus races forward."],["Send monsters","One after another, up to 4 at the same stop, with the gifter's name and picture."],["A runner","A monster runs straight at the open door."],["The invisible one","You only see its claw footprints on the wet street."],["The relief","A driver comes to take over, with no face under the cap."],["Person walks in","A normal passenger with the viewer's name and picture. Works with comments too."],["Something strange","One of the game's strange encounters waits at the next stop."],["Rush hour","The next stops come very fast."],["Monster party","Only monsters for a while, all different."],["Boss monster","Spam the DRIVE button before it reaches the door."],["More or fewer people","Changes how many people you must pick up this night."],["Door stuck open","The door won't close and the monsters keep coming."],["Jam the door","The door jams open and a monster comes. Press DRIVE enough times to close it."],["Free the door","Fixes a stuck or jammed door at once."],["Knock knock","Loud banging on the bus with the gifter's name."],["Cut the lights","It goes dark and a fast monster comes at once."],["Fog","Hard to see who is coming."],["Upside down","The whole bus hangs upside down for a while."],["Reset and Save","A huge monster waits at the open door. Without a Save, the game starts again at night 1."]]},
  {t:"Defend the Coast", id:"defend-the-coast", c:"img/wyrmglide.jpg", h:[12,205], web:1, d:"Fly a fire-breathing dragon and save the village from an enemy fleet, while chat sends more warships, calls in a second dragon or locks yours in a cage.",
   fx:["Add warships","Gold flagship","Send a dragon","Sink ships","Dragon jail","Storm","Reset"],
   hook:"You are the dragon. 100 enemy ships are coming for the village, and your chat decides if more join them or if a second dragon flies in to help.",
@@ -652,7 +655,7 @@ document.getElementById('gameGrid').innerHTML = GAMES.map((g) => {
   const img = g.c || (g.s ? ST + g.s + '/header.jpg' : '');
   const link = g.s ? `<a class="more" href="https://store.steampowered.com/app/${g.s}/" rel="nofollow">See it on Steam →</a>` : '';
   return `<article ${g.id ? `id="${esc(g.id)}" ` : ''}class="game${NEWS.includes(g) ? ' isnew' : ''}${g.soon ? ' issoon' : ''}" style="--glow:hsl(${g.h[0]} 100% 60%)"><div class="cover"><div class="art" style="${art(g.h)}"></div><strong>${esc(g.t)}</strong>
-    ${img ? `<img loading="lazy" src="${esc(img)}" alt="${esc(g.t)} TikTok LIVE mod" onerror="this.remove()">` : ''}
+    ${img ? `<img loading="lazy" src="${esc(img)}" alt="${esc(g.t)} TikTok LIVE mod" onerror="this.remove()">` : ''}${g.v ? `<video data-v="${esc(g.v)}" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>` : ''}
     <span class="badge ${g.web || g.own ? 'free' : ''}">${kind(g)}</span>${NEWS.includes(g) ? '<span class="newb">NEW</span>' : ''}${g.soon ? '<span class="soonb">COMING SOON</span>' : ''}</div>
     <div class="body"><h3>${esc(g.t)}</h3>${g.sub ? `<div class="sub">${esc(g.sub)}</div>` : ''}<p class="short">${esc(g.d)}</p><div class="tags short">${g.fx.map((f) => `<span class="tag">${esc(f)}</span>`).join('')}</div>${long(g)}${link}</div></article>`;
 }).join('');
@@ -679,14 +682,31 @@ document.querySelectorAll('.feat').forEach((a) => a.addEventListener('click', (e
   const card = document.getElementById(a.getAttribute('href').slice(1));
   if (card && card.querySelector('.long')) { e.preventDefault(); show(card, true); card.scrollIntoView({block: 'start'}); }
 }));
-// the picture shows first; when it has been in view for a moment the short silent video fades in, and it stops when it is out of view
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !(navigator.connection && navigator.connection.saveData)) {
-  const wait = new Map(), vio = new IntersectionObserver((es) => es.forEach((e) => {
+// the picture shows first; when it has been in view for a moment the short silent video fades in, and it stops when it is out of view.
+// some phones refuse to start videos by themselves (iPhones in Low Power Mode, some in-app browsers): then a moving picture of the same scene is shown instead.
+// visitors who asked their device for less motion or less data get a play button.
+{
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || !!(navigator.connection && navigator.connection.saveData), wait = new Map(), seen = new Set();
+  const instead = (v) => {
+    if (v.nextElementSibling && v.nextElementSibling.matches('img.vid')) { if (seen.has(v)) v.nextElementSibling.classList.add('on'); return; }
+    const i = new Image(); i.className = 'vid'; i.alt = ''; i.onload = () => { if (seen.has(v)) i.classList.add('on'); }; i.src = v.dataset.v.replace('.mp4', '-anim.webp'); v.after(i);
+  };
+  const start = (v) => {
+    if (v.dataset.blocked) return instead(v);
+    v.muted = v.defaultMuted = v.playsInline = true; if (!v.src) v.src = v.dataset.v;
+    const from = v.currentTime, give = () => { v.dataset.blocked = 1; v.pause(); v.classList.remove('on'); if (seen.has(v)) instead(v); };
+    v.play().then(() => v.classList.add('on')).catch((e) => { if (!e || e.name !== 'AbortError') give(); });
+    clearTimeout(wait.get(v)); wait.set(v, setTimeout(() => { if (seen.has(v) && v.currentTime === from) give(); }, 3500));   // it was allowed but never moved
+  };
+  const stop = (v) => { v.pause(); v.classList.remove('on'); const i = v.parentElement.querySelector('img.vid'); if (i) i.classList.remove('on'); };
+  const vio = new IntersectionObserver((es) => es.forEach((e) => {
     const v = e.target; clearTimeout(wait.get(v));
-    if (e.intersectionRatio >= .6) wait.set(v, setTimeout(() => { if (!v.src) v.src = v.dataset.v; v.play().then(() => v.classList.add('on')).catch(() => {}); }, 1200));
-    else { v.pause(); v.classList.remove('on'); }
-  }), {threshold: [0, .6]});
-  document.querySelectorAll('video[data-v]').forEach((v) => vio.observe(v));
+    if (e.intersectionRatio >= .4) { seen.add(v); if (!calm) wait.set(v, setTimeout(() => start(v), 1000)); } else { seen.delete(v); stop(v); }
+  }), {threshold: [0, .4]});
+  document.querySelectorAll('video[data-v]').forEach((v) => {
+    if (calm) { const b = document.createElement('button'); b.type = 'button'; b.className = 'vplay'; b.textContent = '\u25B6 Play video'; b.addEventListener('click', (e) => { e.preventDefault(); e.stopPropagation(); start(v); b.remove(); }); v.parentElement.append(b); }
+    vio.observe(v);
+  });
 }
 addEventListener('hashchange', () => openFromLink('smooth'));
 openFromLink('instant');
