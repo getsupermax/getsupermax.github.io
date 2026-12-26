@@ -92,7 +92,7 @@ h2{font-size:clamp(30px,4.6vw,48px);line-height:1.05;font-weight:900;letter-spac
 .cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .badge{position:absolute;top:10px;left:10px;z-index:2;font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:999px;background:rgba(6,11,28,.8);border:1px solid var(--line)}
 /* these covers have their logo at the top, so the label goes to the bottom */
-.cover:has(img[src$="robosweep.jpg"],img[src$="scaryelevator.jpg"],img[src$="squeegeecrew.webp"],img[src$="lastelevator.jpg"],img[src$="wyrmglide.jpg"],img[src$="lastroute.jpg"]) .badge{top:auto;bottom:10px}
+.cover:has(img[src$="robosweep.jpg"],img[src$="scaryelevator.jpg"],img[src$="squeegeecrew.webp"],img[src$="wyrmglide.jpg"],img[src$="lastroute.jpg"],img[src$="laundryday.jpg"]) .badge{top:auto;bottom:10px}
 .badge.free{color:#ff4b5c}
 .newb{position:absolute;top:10px;right:10px;z-index:2;font-size:12px;font-weight:900;letter-spacing:.06em;padding:4px 11px;border-radius:999px;background:#ff2d3d;color:#fff;box-shadow:0 0 14px rgba(255,45,61,.7)}
 .soonb{position:absolute;top:10px;right:10px;z-index:2;font-size:12px;font-weight:900;letter-spacing:.06em;padding:4px 11px;border-radius:999px;background:#ffd23d;color:#3a2a00;box-shadow:0 0 14px rgba(255,210,61,.7)}
@@ -177,7 +177,11 @@ header.top{border-bottom:0}
 .feat .top1{display:flex;align-items:center;gap:14px;padding:16px 20px;font-weight:900;font-size:clamp(19px,2.3vw,27px);line-height:1.1;letter-spacing:-.01em}
 .feat .rednew{flex:none;background:#ff2d3d;color:#fff;font-weight:900;font-size:clamp(17px,1.9vw,22px);letter-spacing:.06em;line-height:1;padding:9px 16px;border-radius:999px;animation:newglow 1.8s ease-in-out infinite}
 @keyframes newglow{0%,100%{box-shadow:0 0 0 0 rgba(255,45,61,.7)}60%{box-shadow:0 0 0 12px rgba(255,45,61,0)}}
+.feats{display:grid;grid-template-columns:1fr 1fr;gap:16px}.feats #feat{grid-column:1/-1}
+.media{position:relative}.media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}.media video.on{opacity:1}
 .feat img{display:block;width:100%;aspect-ratio:460/215;object-fit:cover}
+.mini{border-radius:20px;display:flex;flex-direction:column}.feats .mini .rednew{position:absolute;bottom:10px;right:10px;z-index:2;font-size:13px;padding:6px 11px}
+.feats .mini .in{padding:12px 14px 14px;display:flex;flex-direction:column;gap:12px;flex:1}.feats .mini .nm{font-size:clamp(17px,1.5vw,21px)}.mini .kind{font-size:11.5px;padding:3px 9px}.feats .mini .go{min-height:42px;font-size:14.5px;margin-top:auto}
 .feat .in{padding:18px 20px 20px}
 .feat .nm{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:clamp(24px,2.8vw,32px);font-weight:900;line-height:1.1;letter-spacing:-.02em}
 .kind{font-size:13px;font-weight:800;letter-spacing:0;padding:5px 12px;border-radius:999px;color:#ff4b5c;border:1px solid rgba(255,75,92,.55)}
