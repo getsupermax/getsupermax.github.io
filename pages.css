@@ -182,7 +182,6 @@ header.top{border-bottom:0}
 .media{position:relative}.media video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}.media video.on{opacity:1}
 .media img.vid,.cover img.vid{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;opacity:0;transition:opacity .6s}.media img.vid.on,.cover img.vid.on{opacity:1}
 .cover video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s}.cover video.on{opacity:1}
-.vplay{position:absolute;left:12px;bottom:12px;z-index:3;min-height:44px;padding:0 18px;border:0;border-radius:999px;background:#d91627;color:#fff;font:800 15px/1 inherit;font-family:inherit;cursor:pointer}.cover .vplay{left:auto;right:12px}
 .feat img{display:block;width:100%;aspect-ratio:460/215;object-fit:cover}
 .mini{border-radius:20px;display:flex;flex-direction:column}.feats .mini .rednew{position:absolute;bottom:10px;right:10px;z-index:2;font-size:13px;padding:6px 11px}
 .feats .mini .in{padding:12px 14px 14px;display:flex;flex-direction:column;gap:12px;flex:1}.feats .mini .nm{font-size:clamp(17px,1.5vw,21px)}.mini .kind{font-size:11.5px;padding:3px 9px}.feats .mini .go{min-height:42px;font-size:14.5px;margin-top:auto}
@@ -421,7 +420,7 @@ aside .get .run{display:flex}
 .hero3{border:1px solid var(--edge);border-radius:32px;background:var(--pan);box-shadow:var(--shine);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,2.4vw,36px);padding:clamp(18px,2.2vw,32px)}
 /* the corner: SuperMax picture and writing inside a bold red line */
 aside .brand{padding:13px 12px;border:4px solid var(--red);border-radius:20px}
-.xmas aside .xhat{left:104px;top:-19px}
+.xmas aside .xhat{left:109px;top:-27px}
 .wel{display:flex;flex-direction:column}
 .btn.glass{background:linear-gradient(180deg,rgba(255,255,255,.3),rgba(255,255,255,.06) 55%),rgba(20,30,90,.55)}
 .wel h1{font-size:clamp(34px,4.2vw,64px);line-height:1.04;font-weight:900;letter-spacing:-.03em;text-wrap:balance}
@@ -433,7 +432,7 @@ aside .brand{padding:13px 12px;border:4px solid var(--red);border-radius:20px}
 .news{display:grid;gap:16px;align-content:start}
 .news h2{font-size:30px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.g1b{font:inherit;color:var(--ink);text-align:left;width:100%;height:100%;padding:0;background:var(--pan);border-radius:20px;overflow:hidden;cursor:pointer;display:block;transition:transform .2s}
+.g1b{font:inherit;color:var(--ink);text-align:left;width:100%;height:100%;padding:0;background:var(--pan);border-radius:20px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;justify-content:flex-start;transition:transform .2s}.g1b .pic{flex:none;width:100%}
 .g1b:hover{transform:translateY(-3px)}
 :is(.g1b,.row,.chip,.cards,.full3,.tl,aside a):focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .g1b .bd{display:block;padding:13px 16px 15px}
@@ -488,7 +487,7 @@ footer{background:none}
  aside nav a{flex:none;min-height:44px;padding:0 13px;font-size:15px;gap:8px}aside nav a svg{width:18px;height:18px}
  aside .get{margin:0 0 0 auto;display:flex}aside .get .btn{min-height:44px;font-size:15px;padding:0 18px}aside .get .btn.glass{display:none}
  html{scroll-padding-top:120px}
- aside .brand{padding:4px 14px 4px 6px;border-width:3px;border-radius:16px;margin:2px 0}.xmas aside .xhat{left:97px;top:-13px}
+ aside .brand{padding:4px 14px 4px 6px;border-width:3px;border-radius:16px;margin:2px 0}.xmas aside .xhat{left:102px;top:-21px}
  /* phones: small pictures on top, big cards you swipe sideways */
  .lib{height:auto;display:block;margin:0 -16px}
  .list{flex-direction:row;overflow-x:auto;overflow-y:hidden;padding:12px 16px}
@@ -500,7 +499,8 @@ footer{background:none}
 @media(max-width:1200px){.gifts{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.gifts{gap:10px}.gifts li{padding:9px;gap:8px}.gifts img{width:36px;height:36px}.gifts b{font-size:14.5px}.two{gap:12px}.two .bd{padding:10px 12px 12px}.two .nm{font-size:16px}.two .kind{display:none}.six{grid-template-columns:1fr 1fr}.t3 .np,.t3 .npside{grid-template-columns:1fr}.np{padding:26px 16px}.npcmd{font-size:12.5px;padding:14px;text-align:left}.npcmd div{white-space:normal}.tt{padding:20px 16px}.btn.big{padding:0 26px;font-size:17px}}
 @media(max-width:560px){ol.steps{grid-template-columns:1fr;gap:18px}}
-@media(max-width:420px){aside{column-gap:8px}aside .brand{gap:8px}aside .brand img{width:34px;height:34px}aside .brand b{font-size:16px}.xmas aside .xhat{left:84px;top:-14px;width:30px;height:23px}aside .get .btn{padding:0 14px}}
+@media(min-width:821px) and (max-width:1250px){.two .kind{display:none}}
+@media(max-width:420px){aside{column-gap:8px}aside .brand{gap:8px}aside .brand img{width:34px;height:34px}aside .brand b{font-size:16px}.xmas aside .xhat{left:90px;top:-21px;width:30px;height:23px}aside .get .btn{padding:0 14px}}
 
 /* extras for the search pages */
 .h h2{margin-bottom:12px}.hero{position:relative}.xmas .hero>.xgar{top:0}main .wrap{padding:0 clamp(16px,2.6vw,40px)}.game .badge.free{background:#c21325;color:#fff}.hero h1{margin:22px 0 18px}.hero p{margin:0 0 30px}
