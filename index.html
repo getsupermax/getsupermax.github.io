@@ -434,6 +434,8 @@ aside .get .run{display:flex}
 .cta{align-items:center}
 .new{background:#e01729;color:#fff;font-weight:900;font-size:13px;letter-spacing:.05em;line-height:1;padding:7px 12px;border-radius:999px;flex:none}
 .new.soon{background:#ffd23d;color:#3a2a00}
+.free3{display:flex;align-items:center;flex-wrap:wrap;gap:12px 16px;margin-top:16px}.free3 p{margin:0;font-size:14.5px;line-height:1.4}.free3 b{display:block}
+.str3{margin:12px 0 0;font-size:14.5px;line-height:1.5}.str3 a{text-decoration:underline}
 .kind{display:inline-block;white-space:nowrap;padding:4px 11px;line-height:1.4;color:#fff;background:#c21325;border:0}
 .kind.steam{background:rgba(10,20,60,.55);color:#dff3ff}
 .pic{position:relative;overflow:hidden;aspect-ratio:460/215;background:rgba(10,20,60,.4)}
@@ -639,6 +641,13 @@ if (document.documentElement.classList.contains('xmas') && !matchMedia('(prefers
 // a new game on top puts it there. Give every new game: id (its link), hook (front page line), praise, about, list ([effect, what it does]).
 // top:1 = also on the front page while it is still coming soon (it says COMING SOON there); take soon:1 and top:1 away when it opens.
 const GAMES = [
+ {t:"Sandwake", id:"sandwake", soon:1, top:1, play:"https://sandwake.apps.grok.bot/", c:"img/sandwake.jpg", h:[28,40], web:1, d:"Ride a giant sandworm and eat all the spice, while chat rains down more and the desert grows with it.",
+  fx:["Spice rain","Rival worm","Giant worm","Fighter thopter","Fight on the worm","Sandstorm","Jail","Reset"],
+  hook:"Ride a giant sandworm. Soon your chat can rain down spice, send giant worms after you and jump on your back for a knife fight.",
+  praise:"Ride a giant sandworm across the dunes and eat every bit of spice. With the SuperMax mod, viewers send worms with their own name on them, and a thopter with a laser fights at your side.",
+  about:["You steer a huge sandworm through the desert and eat glowing spice to grow. Other worms are out there too: make them crash into your side before you crash into theirs.",
+   "With the SuperMax mod the counter shows how much spice is left. The more your viewers add, the bigger the desert gets. Eat the last bit and you win."],
+  list:[["Add spice and spice rain","Exactly that much falls from the sky, and the desert grows."],["Eat spice and spice magnet","Clears spice for you."],["Rival worm","Carries the gifter's name and picture and hunts you until you beat it."],["Giant worm","The same, but huge."],["Fighter thopter","Flies next to you and shoots the gifted worms with a laser."],["Fight on the worm","A viewer jumps on your worm for a knife fight."],["Longer or shorter worm","Your worm grows or shrinks by that many metres."],["Quicksand, drunk worm and left is right","Steering gets hard for a while."],["Sandstorm and no sun","You can hardly see where you are going."],["Jail","A steel cage drops over your worm. No other worm can kill you in there."],["Reset and Save","A new round starts, unless someone saves you."]]},
  {t:"Pore Thing", id:"pore-thing", c:"img/porething.jpg", v:"img/porething.mp4", h:[178,350], web:1, d:"Pull blackheads, pop giant pimples and tweeze ingrown hairs out of a living face, while chat throws more on, slaps the client and makes them sneeze.",
   fx:["Add blackheads","Ingrown hairs","Giant pimple","Slap","Sneeze","Suction wand","Nose strip","Reset"],
   hook:"Blackheads, giant pimples and curly hairs fly at the face, and your chat throws them. The clients blink, get angry and sneeze.",
@@ -749,7 +758,7 @@ const tile = (g, big) => `<button type="button" class="g1b${red(g)}" data-open="
 $1('#n0').innerHTML = tile(NEWS[0], 1); $1('#n12').innerHTML = NEWS.slice(1).map((g) => tile(g)).join('');
 videos($1('.news'));
 // examples: this gift does that in one of the new games [gift, picture, which new game, which of its effects]
-$1('#gifts').innerHTML = [['Finger Heart', 'fingerheart', 0, 0], ['Doughnut', 'doughnut', 0, 2], ['Corgi', 'corgi', 2, 3], ['Galaxy', 'galaxy', 1, 2]].map(([t, p, i, k]) =>
+$1('#gifts').innerHTML = [['Finger Heart', 'fingerheart', 1, 0], ['Doughnut', 'doughnut', 1, 2], ['Corgi', 'corgi', 2, 3], ['Galaxy', 'galaxy', 2, 2]].map(([t, p, i, k]) =>
   `<li><img src="img/gift-${p}.webp" alt=""><span><small>${t}</small><b>${esc(NEWS[i].fx[k])}</b><small>${esc(NEWS[i].t)}</small></span></li>`).join('');
 
 // games: the list on the left and the big cards on the right always show the same games
@@ -758,7 +767,8 @@ const big = (g) => `<article class="bc${red(g)}" data-g="${esc(slug(g))}">${pic(
   <p class="say">${esc(g.praise || g.d)}</p><div class="tags">${g.fx.map((f) => `<span class="tag">${esc(f)}</span>`).join('')}</div>
   ${g.list ? `<div class="more3" hidden><h4>What the game is about</h4><div class="ab">${g.about.map((p) => `<p>${esc(p)}</p>`).join('')}</div>
   <h4>What your viewers can do</h4><ul class="fxl">${g.list.map((f) => `<li><b>${esc(f[0])}</b>${esc(f[1])}</li>`).join('')}</ul></div>` : ''}
-  <div class="act">${g.soon ? '' : `<a class="btn" href="${DL}">Join Discord to download SuperMax for free</a>`}${g.list ? '<button type="button" class="full3" aria-expanded="false">Show all effects</button>' : ''}${g.s ? `<a class="tl" href="https://store.steampowered.com/app/${g.s}/" rel="nofollow">See it on Steam</a>` : ''}${g.list && !g.soon ? `<a class="tl" href="${esc(g.id)}-tiktok-mod.html">Open the ${esc(g.t)} page</a>` : ''}</div></div></article>`;
+  ${g.play ? `<div class="free3"><a class="btn" href="${esc(g.play)}" target="_blank" rel="noopener">Play for free</a><p><b>Play without the SuperMax mod</b>This opens the original game in your browser.</p></div><p class="str3"><b>Are you a streamer?</b> To let your viewers play along with TikTok gifts you have to download SuperMax. ${g.soon ? `The ${esc(g.t)} mod is coming soon. ` : ''}<a href="${DL}">Join Discord to download SuperMax for free</a></p>` : ''}
+  <div class="act">${g.soon || g.play ? '' : `<a class="btn" href="${DL}">Join Discord to download SuperMax for free</a>`}${g.list ? '<button type="button" class="full3" aria-expanded="false">Show all effects</button>' : ''}${g.s ? `<a class="tl" href="https://store.steampowered.com/app/${g.s}/" rel="nofollow">See it on Steam</a>` : ''}${g.list && !g.soon ? `<a class="tl" href="${esc(g.id)}-tiktok-mod.html">Open the ${esc(g.t)} page</a>` : ''}</div></div></article>`;
 const wide = () => getComputedStyle(cards).flexDirection === 'column';
 const at = (el, box) => { const a = el.getBoundingClientRect(), b = box.getBoundingClientRect(); return wide() ? a.top - b.top : a.left - b.left; };
 const slide = (box, by, smooth) => box.scrollTo({[wide() ? 'top' : 'left']: (wide() ? box.scrollTop : box.scrollLeft) + by, behavior: smooth && !still ? 'smooth' : 'instant'});
