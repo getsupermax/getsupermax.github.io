@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google-site-verification" content="YdViNmEPJjmP_SHf-bMa9aNrRiQS5FILifFVNvhCMv4" />
 <title>TikTok LIVE Interactive Games &amp; Gift Mods for PC | SuperMax</title>
-<meta name="claude:search" content="Marketing website for SuperMax, a Windows app that lets TikTok LIVE viewers control PC games with gifts, likes and follows. Dark neon landing page with glowing RGB buttons, glass feature cards, setup steps, a grid of 29 supported games, a free download through Discord and FAQ.">
-<meta name="description" content="Let TikTok LIVE viewers control your PC games with gifts, likes and follows. 29 interactive games, plus free overlays, gift sounds, AI voices and song requests.">
+<meta name="claude:search" content="Marketing website for SuperMax, a Windows app that lets TikTok LIVE viewers control PC games with gifts, likes and follows. Dark neon landing page with glowing RGB buttons, glass feature cards, setup steps, a grid of 30 supported games, a free download through Discord and FAQ.">
+<meta name="description" content="Let TikTok LIVE viewers control your PC games with gifts, likes and follows. 30 interactive games, plus free overlays, gift sounds, AI voices and song requests.">
 <meta name="keywords" content="TikTok LIVE games, TikTok LIVE interactive games, TikTok gift games, TikTok LIVE game mods, games viewers control with gifts, TikTok LIVE app for PC, TikTok LIVE overlays, TikTok LIVE text to speech, TikTok LIVE gift sounds, TikTok LIVE song requests, SuperMax">
 <link rel="canonical" href="https://getsupermax.github.io/">
 <link rel="icon" type="image/png" href="img/icon.png">
@@ -118,7 +118,7 @@ h2{font-size:clamp(30px,4.6vw,48px);line-height:1.05;font-weight:900;letter-spac
 .cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .badge{position:absolute;top:10px;left:10px;z-index:2;font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:999px;background:rgba(6,11,28,.8);border:1px solid var(--line)}
 /* these covers have their logo at the top, so the label goes to the bottom */
-.cover:has(img[src$="robosweep.jpg"],img[src$="scaryelevator.jpg"],img[src$="squeegeecrew.webp"],img[src$="wyrmglide.jpg"],img[src$="lastroute.jpg"],img[src$="laundryday.jpg"],img[src$="porething.jpg"],img[src$="dayborn.jpg"],img[src$="sandwake.jpg"]) .badge{top:auto;bottom:10px}
+.cover:has(img[src$="robosweep.jpg"],img[src$="scaryelevator.jpg"],img[src$="squeegeecrew.webp"],img[src$="wyrmglide.jpg"],img[src$="lastroute.jpg"],img[src$="laundryday.jpg"],img[src$="porething.jpg"],img[src$="dayborn.jpg"],img[src$="sandwake.jpg"],img[src$="eattheearth.jpg"]) .badge{top:auto;bottom:10px}
 .cover:has(img[src$="porething.jpg"]) .soonb{top:auto;bottom:10px}
 .badge.free{color:#ff4b5c}
 .newb{position:absolute;top:10px;right:10px;z-index:2;font-size:12px;font-weight:900;letter-spacing:.06em;padding:4px 11px;border-radius:999px;background:#ff2d3d;color:#fff;box-shadow:0 0 14px rgba(255,45,61,.7)}
@@ -574,7 +574,7 @@ if (document.documentElement.classList.contains('xmas') && !matchMedia('(prefers
 </div>
 
 <div class="pad" id="games">
-  <div class="sech"><div><h2>29 games your viewers can control</h2><p>Scroll through the big cards, or pick a game from the list.</p></div><div class="chips" id="chips" role="group" aria-label="Which games to show"></div></div>
+  <div class="sech"><div><h2>30 games your viewers can control</h2><p>Scroll through the big cards, or pick a game from the list.</p></div><div class="chips" id="chips" role="group" aria-label="Which games to show"></div></div>
   <div class="lib"><div class="list" id="list"></div><div class="cards" id="cards" tabindex="0" aria-label="Games"></div></div>
   <p class="how"><a class="tl" href="tiktok-live-games.html">How TikTok LIVE games work, with every game explained</a></p>
 </div>
@@ -613,7 +613,7 @@ if (document.documentElement.classList.contains('xmas') && !matchMedia('(prefers
   <div class="card price pfree">
     <div class="amt">$0</div>
     <ul>
-      <li>28 interactive games for free (Beat Bounce is $15 once)</li>
+      <li>29 interactive games for free (Beat Bounce is $15 once)</li>
       <li>Map any gift, like, follow or share to any game effect</li>
       <li>One-click mod installs and automatic mod updates</li>
       <li>Text to speech with 336 natural voices</li>
@@ -642,6 +642,15 @@ if (document.documentElement.classList.contains('xmas') && !matchMedia('(prefers
 // a new game on top puts it there. Give every new game: id (its link), hook (front page line), praise, about, list ([effect, what it does]).
 // top:1 = also on the front page while it is still coming soon (it says COMING SOON there); take soon:1 and top:1 away when it opens.
 const GAMES = [
+ {t:"Eat the Earth", id:"eat-the-earth", play:"https://patch.gg/games/jakey/eat-the-earth", c:"img/eattheearth.jpg", h:[330,205], web:1, d:"The whole Earth is cake. Eat the street, the town and then the planet, while chat feeds you, shrinks you or throws a pie in your face.",
+  seo:["Eat the Earth: Play the Game or the TikTok LIVE Mod | SuperMax", "Eat the Earth is the game where the whole planet is cake. Play it for free, or let your TikTok LIVE viewers feed you, shrink you and throw pies with gifts."],
+  fx:["Bites","Giant fork","Random tool","Birthday cake","Aliens","Pie in the face","Jail","Reset"],
+  hook:"The whole Earth is cake and you have a fork. Your chat feeds you giant bites, or sends aliens and birthday cakes to put it all back.",
+  praise:"You start as a tiny person with a small fork and end up bigger than the planet. A giant fork with a viewer's name on it comes down from the sky, and everybody wants to send the next one.",
+  about:["In Eat the Earth everything is made of cake: the road, the cars, the houses and the ground under them. You start in the street with a small fork. Every bite makes you bigger, until you stand over the planet and eat it whole.",
+   "With the SuperMax mod a counter shows how much Earth is left, starting at 1,000,000,000. Your viewers push it down or up with gifts. Bring it to 0 and hold it through a 15 second countdown to win.",
+   "The original game is made by jakey on patch.gg. SuperMax adds the part your TikTok LIVE viewers control."],
+  list:[["Bites","You eat that many bites at once and grow."],["Giant fork","A giant fork with the gifter's name stabs down and takes 25 bites."],["Eat an exact amount and cake rain","Exactly that much comes off the counter."],["Cherry bomb","A huge cherry blows a hole in the Earth."],["Grow and Giant","You get twice as big for good, or three times as big for a while."],["Sugar rush and giant bites","You run and eat much faster, or every bite is twice as wide."],["Autopilot","The fork eats by itself."],["Random tool","The tool in your hand changes at once, also to one you haven't unlocked yet."],["Unlock everything","All tools and upgrades until the next reset."],["Lose bites and cake back","The holes close again and the counter goes up. No limit."],["Birthday cake","A giant birthday cake with the gifter's name lands and adds more Earth to eat."],["Aliens","A flying saucer beams cake back onto the Earth."],["Half size and Tiny","You shrink, for good or for a while."],["Pie in the face","A cream pie covers your screen."],["Punch and Launch","A boxing glove pushes you back, or you fly high into the sky."],["Jail","A steel cage drops over you. More gifts add time, and Free him opens it."],["Upside down, rum cake and earthquake","The picture stands on its head, sways or shakes."],["Sticky frosting, tiny bites and lights out","Walking, eating or seeing gets hard for a while."],["Reset and Save","The whole Earth comes back, unless someone saves you."]]},
  {t:"The Day You Were Born", id:"the-day-you-were-born", play:"https://www.spawn.co/@robot/the-day-you-were-born", c:"img/dayborn.jpg", h:[8,210], web:1, d:"Race hundreds of sperms to the egg, while viewers swim next to you with their own name and picture, speed you up or send blood cells to hold you back.",
   fx:["Viewer joins the race","Speed up","Slow down","White blood cell","Red blood cells"],
   hook:"Be the first one to the egg. Every gift puts a viewer in the race, with their name and picture on their own sperm, and they can beat you.",
@@ -786,7 +795,7 @@ const slot = (g, big) => g.play ? `<div class="pfw${red(g)}">${tile(g, big)}<div
 $1('#n0').innerHTML = slot(NEWS[0], 1); $1('#n12').innerHTML = NEWS.slice(1).map((g) => slot(g)).join('');
 videos($1('.news'));
 // examples: this gift does that in one of the new games [gift, picture, which new game, which of its effects]
-$1('#gifts').innerHTML = [['Finger Heart', 'fingerheart', 1, 0], ['Doughnut', 'doughnut', 1, 2], ['Corgi', 'corgi', 2, 3], ['Galaxy', 'galaxy', 2, 2]].map(([t, p, i, k]) =>
+$1('#gifts').innerHTML = [['Finger Heart', 'fingerheart', 0, 0], ['Doughnut', 'doughnut', 0, 1], ['Corgi', 'corgi', 1, 0], ['Galaxy', 'galaxy', 2, 7]].map(([t, p, i, k]) =>
   `<li><img src="img/gift-${p}.webp" alt=""><span><small>${t}</small><b>${esc(NEWS[i].fx[k])}</b><small>${esc(NEWS[i].t)}</small></span></li>`).join('');
 
 // games: the list on the left and the big cards on the right always show the same games
