@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google-site-verification" content="YdViNmEPJjmP_SHf-bMa9aNrRiQS5FILifFVNvhCMv4" />
 <title>TikTok LIVE Interactive Games &amp; Gift Mods for PC | SuperMax</title>
-<meta name="claude:search" content="Marketing website for SuperMax, a Windows app that lets TikTok LIVE viewers control PC games with gifts, likes and follows. Dark neon landing page with glowing RGB buttons, glass feature cards, setup steps, a grid of 31 supported games, a free download through Discord and FAQ.">
-<meta name="description" content="Let TikTok LIVE viewers control your PC games with gifts, likes and follows. 31 interactive games, plus free overlays, gift sounds, AI voices and song requests.">
+<meta name="claude:search" content="Marketing website for SuperMax, a Windows app that lets TikTok LIVE viewers control PC games with gifts, likes and follows. Dark neon landing page with glowing RGB buttons, glass feature cards, setup steps, a grid of 32 supported games, a free download through Discord and FAQ.">
+<meta name="description" content="Let TikTok LIVE viewers control your PC games with gifts, likes and follows. 32 interactive games, plus free overlays, gift sounds, AI voices and song requests.">
 <meta name="keywords" content="TikTok LIVE games, TikTok LIVE interactive games, TikTok gift games, TikTok LIVE game mods, games viewers control with gifts, TikTok LIVE app for PC, TikTok LIVE overlays, TikTok LIVE text to speech, TikTok LIVE gift sounds, TikTok LIVE song requests, SuperMax">
 <link rel="canonical" href="https://getsupermax.github.io/">
 <link rel="icon" type="image/png" href="img/icon.png">
@@ -118,7 +118,7 @@ h2{font-size:clamp(30px,4.6vw,48px);line-height:1.05;font-weight:900;letter-spac
 .cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .badge{position:absolute;top:10px;left:10px;z-index:2;font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:999px;background:rgba(6,11,28,.8);border:1px solid var(--line)}
 /* these covers have their logo at the top, so the label goes to the bottom */
-.cover:has(img[src$="robosweep.jpg"],img[src$="scaryelevator.jpg"],img[src$="squeegeecrew.webp"],img[src$="wyrmglide.jpg"],img[src$="lastroute.jpg"],img[src$="laundryday.jpg"],img[src$="porething.jpg"],img[src$="dayborn.jpg"],img[src$="sandwake.jpg"],img[src$="eattheearth.jpg"],img[src$="inkwave.jpg"]) .badge{top:auto;bottom:10px}
+.cover:has(img[src$="robosweep.jpg"],img[src$="scaryelevator.jpg"],img[src$="squeegeecrew.webp"],img[src$="wyrmglide.jpg"],img[src$="lastroute.jpg"],img[src$="laundryday.jpg"],img[src$="porething.jpg"],img[src$="dayborn.jpg"],img[src$="sandwake.jpg"],img[src$="eattheearth.jpg"],img[src$="inkwave.jpg"],img[src$="petalwake.jpg"]) .badge{top:auto;bottom:10px}
 .cover:has(img[src$="porething.jpg"]) .soonb{top:auto;bottom:10px}
 .badge.free{color:#ff4b5c}
 .newb{position:absolute;top:10px;right:10px;z-index:2;font-size:12px;font-weight:900;letter-spacing:.06em;padding:4px 11px;border-radius:999px;background:#ff2d3d;color:#fff;box-shadow:0 0 14px rgba(255,45,61,.7)}
@@ -574,7 +574,7 @@ if (document.documentElement.classList.contains('xmas') && !matchMedia('(prefers
 </div>
 
 <div class="pad" id="games">
-  <div class="sech"><div><h2>31 games your viewers can control</h2><p>Scroll through the big cards, or pick a game from the list.</p></div><div class="chips" id="chips" role="group" aria-label="Which games to show"></div></div>
+  <div class="sech"><div><h2>32 games your viewers can control</h2><p>Scroll through the big cards, or pick a game from the list.</p></div><div class="chips" id="chips" role="group" aria-label="Which games to show"></div></div>
   <div class="lib"><div class="list" id="list"></div><div class="cards" id="cards" tabindex="0" aria-label="Games"></div></div>
   <p class="how"><a class="tl" href="tiktok-live-games.html">How TikTok LIVE games work, with every game explained</a></p>
 </div>
@@ -613,7 +613,7 @@ if (document.documentElement.classList.contains('xmas') && !matchMedia('(prefers
   <div class="card price pfree">
     <div class="amt">$0</div>
     <ul>
-      <li>30 interactive games for free (Beat Bounce is $15 once)</li>
+      <li>31 interactive games for free (Beat Bounce is $15 once)</li>
       <li>Map any gift, like, follow or share to any game effect</li>
       <li>One-click mod installs and automatic mod updates</li>
       <li>Text to speech with 336 natural voices</li>
@@ -642,6 +642,15 @@ if (document.documentElement.classList.contains('xmas') && !matchMedia('(prefers
 // a new game on top puts it there. Give every new game: id (its link), hook (front page line), praise, about, list ([effect, what it does]).
 // top:1 = also on the front page while it is still coming soon (it says COMING SOON there); take soon:1 and top:1 away when it opens.
 const GAMES = [
+ {t:"Petalwake", id:"petalwake", play:"https://patch.gg/games/pwnies/petalwake", c:"img/petalwake.jpg", h:[330,205], web:1, d:"Fly a broom low over flower meadows, cliffs and the sea and catch glowing wind seeds, while chat rains down more and sends rival witches with viewers' names.",
+  seo:["Petalwake: Play the Game or the TikTok LIVE Mod | SuperMax", "Petalwake is a broom flying game over a flower island. Play it for free, or let your TikTok LIVE viewers send seeds, rival witches and storms with gifts."],
+  fx:["Add seeds","Rival witch","Seed rain","Helper witch","Giant witch","Storm","Jail","Reset"],
+  hook:"Catch every wind seed before your chat drops more. Every gift can rain seeds, send a rival witch with the viewer's name, or lock you in a golden cage.",
+  praise:"A rival witch carries the gifter's name, races ahead of you and drops her seeds in your way. Another gift brings a helper who looks just like you and knocks her out of the sky.",
+  about:["In Petalwake you fly a broom low over a sunny island, through flower meadows, along cliffs and out over the sea, with petals swirling up behind you.",
+   "With the SuperMax mod the island is full of glowing wind seeds, and the big number at the top shows how many are left. Catch the last one and a 15 second countdown starts. If a gift adds more seeds, it stops and you fly on. If it runs out, you win and a new round begins.",
+   "The original game is made by pwnies on patch.gg. SuperMax adds the part your TikTok LIVE viewers control."],
+  list:[["Add seeds and seed rain","Exactly that many wind seeds fall in front of you or all over the island."],["Remove seeds","The nearest seeds fly to your broom and are gone."],["Rival witch","A red witch with the gifter's name flies ahead, drops her seeds and leaves."],["Helper like you","A witch who looks just like yours flies beside you and knocks the rival witches off."],["Helper witch","A golden witch with the gifter's name catches seeds for you."],["Seed magnet","Seeds near your broom fly to you."],["Top gust and giant witch","You fly at full speed, or you are huge and catch seeds from further away."],["Broom flies itself","The broom goes from seed to seed without you."],["Jail","A golden birdcage drops over you. More gifts add time, and Release opens it."],["Headwind, left is right and drunk broom","Flying gets hard for a while."],["Barrel roll and throw in the sky","The whole view rolls over, or your broom is thrown high up."],["Storm, night and thick fog","The wind pushes you around, or it gets hard to see."],["Tiny witch","You are tiny and have to fly much closer to the seeds."],["Petal storm","Petals fall everywhere."],["Reset and Save","A new round starts, unless someone saves you."]]},
  {t:"INKWAVE", id:"inkwave", play:"https://patch.gg/games/blendi/inkwave", c:"img/inkwave.jpg", h:[185,325], web:1, d:"Paint the whole harbour in your colour, while chat pours enemy ink over it and sends up to 20 giant bosses with viewers' names on them.",
   seo:["INKWAVE: Play the Game or the TikTok LIVE Mod | SuperMax", "INKWAVE is a colourful ink battle by the sea. Play it for free, or let your TikTok LIVE viewers send giant bosses, ink rain and teammates with gifts."],
   fx:["Rival","Giant boss","Enemy ink","Ink bombs","Teammate","Random tool","Jail","Reset"],
@@ -804,7 +813,7 @@ const slot = (g, big) => g.play ? `<div class="pfw${red(g)}">${tile(g, big)}<div
 $1('#n0').innerHTML = slot(NEWS[0], 1); $1('#n12').innerHTML = NEWS.slice(1).map((g) => slot(g)).join('');
 videos($1('.news'));
 // examples: this gift does that in one of the new games [gift, picture, which new game, which of its effects]
-$1('#gifts').innerHTML = [['Finger Heart', 'fingerheart', 0, 0], ['Corgi', 'corgi', 0, 1], ['Doughnut', 'doughnut', 1, 1], ['Galaxy', 'galaxy', 2, 0]].map(([t, p, i, k]) =>
+$1('#gifts').innerHTML = [['Finger Heart', 'fingerheart', 0, 0], ['Doughnut', 'doughnut', 0, 1], ['Corgi', 'corgi', 1, 1], ['Galaxy', 'galaxy', 2, 7]].map(([t, p, i, k]) =>
   `<li><img src="img/gift-${p}.webp" alt=""><span><small>${t}</small><b>${esc(NEWS[i].fx[k])}</b><small>${esc(NEWS[i].t)}</small></span></li>`).join('');
 
 // games: the list on the left and the big cards on the right always show the same games
