@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google-site-verification" content="YdViNmEPJjmP_SHf-bMa9aNrRiQS5FILifFVNvhCMv4" />
 <title>TikTok LIVE Interactive Games &amp; Gift Mods for PC | SuperMax</title>
-<meta name="claude:search" content="Marketing website for SuperMax, a Windows app that lets TikTok LIVE viewers control PC games with gifts, likes and follows. Dark neon landing page with glowing RGB buttons, glass feature cards, setup steps, a grid of 30 supported games, a free download through Discord and FAQ.">
-<meta name="description" content="Let TikTok LIVE viewers control your PC games with gifts, likes and follows. 30 interactive games, plus free overlays, gift sounds, AI voices and song requests.">
+<meta name="claude:search" content="Marketing website for SuperMax, a Windows app that lets TikTok LIVE viewers control PC games with gifts, likes and follows. Dark neon landing page with glowing RGB buttons, glass feature cards, setup steps, a grid of 31 supported games, a free download through Discord and FAQ.">
+<meta name="description" content="Let TikTok LIVE viewers control your PC games with gifts, likes and follows. 31 interactive games, plus free overlays, gift sounds, AI voices and song requests.">
 <meta name="keywords" content="TikTok LIVE games, TikTok LIVE interactive games, TikTok gift games, TikTok LIVE game mods, games viewers control with gifts, TikTok LIVE app for PC, TikTok LIVE overlays, TikTok LIVE text to speech, TikTok LIVE gift sounds, TikTok LIVE song requests, SuperMax">
 <link rel="canonical" href="https://getsupermax.github.io/">
 <link rel="icon" type="image/png" href="img/icon.png">
@@ -118,7 +118,7 @@ h2{font-size:clamp(30px,4.6vw,48px);line-height:1.05;font-weight:900;letter-spac
 .cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .badge{position:absolute;top:10px;left:10px;z-index:2;font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:999px;background:rgba(6,11,28,.8);border:1px solid var(--line)}
 /* these covers have their logo at the top, so the label goes to the bottom */
-.cover:has(img[src$="robosweep.jpg"],img[src$="scaryelevator.jpg"],img[src$="squeegeecrew.webp"],img[src$="wyrmglide.jpg"],img[src$="lastroute.jpg"],img[src$="laundryday.jpg"],img[src$="porething.jpg"],img[src$="dayborn.jpg"],img[src$="sandwake.jpg"],img[src$="eattheearth.jpg"]) .badge{top:auto;bottom:10px}
+.cover:has(img[src$="robosweep.jpg"],img[src$="scaryelevator.jpg"],img[src$="squeegeecrew.webp"],img[src$="wyrmglide.jpg"],img[src$="lastroute.jpg"],img[src$="laundryday.jpg"],img[src$="porething.jpg"],img[src$="dayborn.jpg"],img[src$="sandwake.jpg"],img[src$="eattheearth.jpg"],img[src$="inkwave.jpg"]) .badge{top:auto;bottom:10px}
 .cover:has(img[src$="porething.jpg"]) .soonb{top:auto;bottom:10px}
 .badge.free{color:#ff4b5c}
 .newb{position:absolute;top:10px;right:10px;z-index:2;font-size:12px;font-weight:900;letter-spacing:.06em;padding:4px 11px;border-radius:999px;background:#ff2d3d;color:#fff;box-shadow:0 0 14px rgba(255,45,61,.7)}
@@ -574,7 +574,7 @@ if (document.documentElement.classList.contains('xmas') && !matchMedia('(prefers
 </div>
 
 <div class="pad" id="games">
-  <div class="sech"><div><h2>30 games your viewers can control</h2><p>Scroll through the big cards, or pick a game from the list.</p></div><div class="chips" id="chips" role="group" aria-label="Which games to show"></div></div>
+  <div class="sech"><div><h2>31 games your viewers can control</h2><p>Scroll through the big cards, or pick a game from the list.</p></div><div class="chips" id="chips" role="group" aria-label="Which games to show"></div></div>
   <div class="lib"><div class="list" id="list"></div><div class="cards" id="cards" tabindex="0" aria-label="Games"></div></div>
   <p class="how"><a class="tl" href="tiktok-live-games.html">How TikTok LIVE games work, with every game explained</a></p>
 </div>
@@ -613,7 +613,7 @@ if (document.documentElement.classList.contains('xmas') && !matchMedia('(prefers
   <div class="card price pfree">
     <div class="amt">$0</div>
     <ul>
-      <li>29 interactive games for free (Beat Bounce is $15 once)</li>
+      <li>30 interactive games for free (Beat Bounce is $15 once)</li>
       <li>Map any gift, like, follow or share to any game effect</li>
       <li>One-click mod installs and automatic mod updates</li>
       <li>Text to speech with 336 natural voices</li>
@@ -642,6 +642,15 @@ if (document.documentElement.classList.contains('xmas') && !matchMedia('(prefers
 // a new game on top puts it there. Give every new game: id (its link), hook (front page line), praise, about, list ([effect, what it does]).
 // top:1 = also on the front page while it is still coming soon (it says COMING SOON there); take soon:1 and top:1 away when it opens.
 const GAMES = [
+ {t:"INKWAVE", id:"inkwave", play:"https://patch.gg/games/blendi/inkwave", c:"img/inkwave.jpg", h:[185,325], web:1, d:"Paint the whole harbour in your colour, while chat pours enemy ink over it and sends up to 20 giant bosses with viewers' names on them.",
+  seo:["INKWAVE: Play the Game or the TikTok LIVE Mod | SuperMax", "INKWAVE is a colourful ink battle by the sea. Play it for free, or let your TikTok LIVE viewers send giant bosses, ink rain and teammates with gifts."],
+  fx:["Rival","Giant boss","Enemy ink","Ink bombs","Teammate","Random tool","Jail","Reset"],
+  hook:"Paint the map before your chat does. Every gift can pour enemy ink, send a giant boss with the viewer's name, or put that viewer on your team.",
+  praise:"Up to 20 giant bosses run around at once, each with a viewer's name over its head, and flood the whole map with ink. You hunt them down, and the end screen shows who did the most.",
+  about:["In INKWAVE you run through a sunny harbour and cover the ground in your colour. Dive into your own ink to swim fast and fill up your tank, then spray, roll or splash your way over the enemy's colour.",
+   "With the SuperMax mod you play alone against your chat. The big number at the top is how much enemy ink is left, and a bar shows how much of the map each side has. There is no clock: the first side to cover 75% of the map wins, or 100% if you like it harder. Then the end screen shows the names of the four viewers who did the most, and the next match starts by itself.",
+   "The original game is made by Jayden Davis (blendi) on patch.gg. SuperMax adds the part your TikTok LIVE viewers control."],
+  list:[["Enemy ink and ink rain","Exactly that many square metres of enemy ink land on the map, near you or everywhere."],["Clean enemy ink","The nearest enemy ink turns into your colour."],["Rival","An enemy with the gifter's name and picture paints the map until you splat it."],["Giant boss","A huge enemy with the gifter's name and its own health bar leaves a wide trail of ink. Up to 20 at once."],["Teammate","The gifter paints and fights on your side for a while."],["Ink bombs and ink storm","Bombs fall around you, or a rain cloud of enemy ink follows you."],["Random tool","You get another tool that throws its own, fatter ink, and you keep it."],["Endless ink, special, giant and fast","Your tank never runs out, your special attack is ready, you are huge or you run much faster."],["Shield","Enemy ink does not slow you down and nothing can splat you."],["Jail","A steel cage drops over you. More gifts add time, and Release opens it."],["Ink in the eyes","Thick ink runs down the screen."],["Controls flipped, drunk and sticky shoes","Walking and aiming get hard for a while."],["Squid only and empty tank","You can't shoot for a while."],["Splat the player","The only gift that can splat you."],["Reset and Save","A new match starts, unless someone saves you."]]},
  {t:"Eat the Earth", id:"eat-the-earth", play:"https://patch.gg/games/jakey/eat-the-earth", c:"img/eattheearth.jpg", h:[330,205], web:1, d:"The whole Earth is cake. Eat the street, the town and then the planet, while chat feeds you, shrinks you or throws a pie in your face.",
   seo:["Eat the Earth: Play the Game or the TikTok LIVE Mod | SuperMax", "Eat the Earth is the game where the whole planet is cake. Play it for free, or let your TikTok LIVE viewers feed you, shrink you and throw pies with gifts."],
   fx:["Bites","Giant fork","Random tool","Add cake","Aliens","Pie in the face","Jail","Reset"],
@@ -795,7 +804,7 @@ const slot = (g, big) => g.play ? `<div class="pfw${red(g)}">${tile(g, big)}<div
 $1('#n0').innerHTML = slot(NEWS[0], 1); $1('#n12').innerHTML = NEWS.slice(1).map((g) => slot(g)).join('');
 videos($1('.news'));
 // examples: this gift does that in one of the new games [gift, picture, which new game, which of its effects]
-$1('#gifts').innerHTML = [['Finger Heart', 'fingerheart', 0, 0], ['Doughnut', 'doughnut', 0, 1], ['Corgi', 'corgi', 1, 0], ['Galaxy', 'galaxy', 2, 7]].map(([t, p, i, k]) =>
+$1('#gifts').innerHTML = [['Finger Heart', 'fingerheart', 0, 0], ['Corgi', 'corgi', 0, 1], ['Doughnut', 'doughnut', 1, 1], ['Galaxy', 'galaxy', 2, 0]].map(([t, p, i, k]) =>
   `<li><img src="img/gift-${p}.webp" alt=""><span><small>${t}</small><b>${esc(NEWS[i].fx[k])}</b><small>${esc(NEWS[i].t)}</small></span></li>`).join('');
 
 // games: the list on the left and the big cards on the right always show the same games
