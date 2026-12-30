@@ -483,6 +483,7 @@ ol.steps li{border-top:3px solid var(--cyan);padding-top:16px}ol.steps b{display
 .prices .price{text-align:left;align-items:stretch;padding:clamp(22px,3vw,36px);border-radius:24px}.prices .price:hover{transform:none}.price .run{align-self:flex-start}
 .qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}.qs details{margin:0}
 footer{background:none}
+.pgs{max-width:1000px;margin:0 auto 18px;line-height:2}
 @media(max-width:1300px){.t3 .np{grid-template-columns:170px minmax(0,1fr)}.t3 .npdisc{width:160px;height:160px}.t3 .npside{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:center;width:100%;max-width:none}.six{grid-template-columns:repeat(3,minmax(0,1fr))}.lib{grid-template-columns:270px minmax(0,1fr)}.row .pic{width:76px}}
 @media(max-width:1000px){body{display:block}aside{overflow:visible}
  aside{height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:10px 16px 0;border-right:0;border-bottom:1px solid var(--line);background:linear-gradient(90deg,#2a55c9,#5a3fc4)}
