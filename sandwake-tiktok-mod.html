@@ -49,13 +49,11 @@ if (document.documentElement.classList.contains('xmas') && !matchMedia('(prefers
 <div><h1>Sandwake <span class="rgbtxt">TikTok LIVE</span> mod</h1>
 <p>Ride a giant sandworm. Your chat rains down spice, makes your worm longer or tiny, sends giant worms after you and jumps on your back for a knife fight.</p>
 <div class="cta"><span class="run"><a class="btn big" href="https://discord.gg/MXGHvv4Cec"><span>Join Discord to download SuperMax for free</span></a></span><span class="run"><a class="btn glass" href="./#pricing"><span class="rgbtxt">What you get</span></a></span></div>
-<div class="playbox"><a class="btn" id="playb" data-play="https://sandwake.apps.grok.bot/" href="https://discord.gg/MXGHvv4Cec" target="_blank" rel="noopener">Join Discord and play for free</a><p><b>Play without the SuperMax mod.</b> <span id="playh">Discord opens first. Join, come back here, and the game opens.</span></p><p><b>Are you a streamer?</b> To let your viewers play along with TikTok gifts you have to download SuperMax.</p></div>
-<script>{ const b = document.getElementById('playb'), h = document.getElementById('playh'), u = b.dataset.play;
+<div class="playbox"><a class="btn" id="playb" data-play="https://sandwake.apps.grok.bot/" href="https://discord.gg/MXGHvv4Cec" target="_blank" rel="noopener">Join Discord to play for free</a><p><b>Play without the SuperMax mod.</b> <span id="playh">Discord opens first. Join, come back here, and the game opens.</span></p><p><b>Are you a streamer?</b> To let your viewers play along with TikTok gifts you have to download SuperMax.</p></div>
+<script>{ const b = document.getElementById('playb'), u = b.dataset.play;
 const mem = (box, k, v) => { try { return v === undefined ? box().getItem(k) : v === null ? box().removeItem(k) : box().setItem(k, v); } catch (e) { return null; } };
-const L = () => localStorage, S = () => sessionStorage; let been = mem(L, 'sm-discord') === '1';
-const show = () => { b.href = u; b.textContent = 'Play now for free'; h.textContent = 'The game opens in your browser.'; };
-if (been) show();
-b.addEventListener('click', () => { if (been) return; been = true; mem(L, 'sm-discord', '1'); mem(S, 'sm-play', Date.now() + ' ' + u); setTimeout(show, 50); });
+const S = () => sessionStorage;
+b.addEventListener('click', () => mem(S, 'sm-play', Date.now() + ' ' + u));
 const back = () => { const [t, x] = (mem(S, 'sm-play') || '').split(' '); if (!x) return; mem(S, 'sm-play', null); if (Date.now() - t < 15 * 60000 && x === u) location.href = u; };
 document.addEventListener('visibilitychange', () => { if (!document.hidden) back(); });
 addEventListener('pageshow', (e) => { const n = performance.getEntriesByType('navigation')[0]; if (e.persisted || (n && n.type === 'back_forward')) back(); });

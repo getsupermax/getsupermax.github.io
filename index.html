@@ -643,7 +643,7 @@ if (document.documentElement.classList.contains('xmas') && !matchMedia('(prefers
 // NEWEST GAME FIRST. The first three games without soon:1 are at the top of the page and have the red line and the NEW badge everywhere, so adding
 // a new game on top puts it there. Give every new game: id (its link), hook (front page line), praise, about, list ([effect, what it does]).
 // top:1 = also on the front page while it is still coming soon (it says COMING SOON there); take soon:1 and top:1 away when it opens.
-// play: = address of the original game. Every free game that is not on Steam gets it: it makes the "Join Discord and play for free" button.
+// play: = address of the original game. Every free game that is not on Steam gets it: it makes the "Join Discord to play for free" button.
 const GAMES = [
  {t:"One-Peel Egg", id:"one-peel-egg", soon:1, top:1, play:"https://muki.hitorikoubou.com/", c:"img/onepeelegg.jpg", h:[32,45], web:1, d:"Peel a boiled egg piece by piece with tweezers without tearing the white, while chat grows the shell back and shoots the egg up like a rocket.",
   seo:["One-Peel Egg: Play the Game or the TikTok LIVE Mod | SuperMax", "One-Peel Egg is a calm egg peeling game. Play it for free, or let your TikTok LIVE viewers grow the shell back, tear the egg and launch it like a rocket with gifts."],
@@ -820,18 +820,13 @@ const vio = new IntersectionObserver((es) => es.forEach((e) => {
   if (e.isIntersecting && e.intersectionRatio >= .4) { if (!seen.has(v)) { seen.add(v); later(v, start, FIRST); } } else { seen.delete(v); clearTimeout(wait.get(v)); v.pause(); hide(v); }
 }), {threshold: [0, .4]});
 const videos = (r = document) => { if (!saver) $$('video[data-v]', r).forEach((v) => vio.observe(v)); };
-// "play for free": the first press opens our Discord, and when the visitor comes back to this page the game opens. After that the button goes straight to the game.
+// "Join Discord to play for free": every press opens our Discord, and when the visitor comes back to this page the game opens. The button always says the same.
 // (a web page can't see whether somebody really joined)
 const mem = (box, k, v) => { try { return v === undefined ? box().getItem(k) : v === null ? box().removeItem(k) : box().setItem(k, v); } catch (e) { return null; } };
-const L = () => localStorage, S = () => sessionStorage;
-let been = mem(L, 'sm-discord') === '1';
-const playText = () => been ? 'Play now for free' : 'Join Discord and play for free';
-const hintText = () => been ? 'The game opens in your browser.' : 'Discord opens first. Join, come back here, and the game opens.';
-const playBtn = (g) => `<a class="btn" data-play="${esc(g.play)}" href="${been ? esc(g.play) : DL}" target="_blank" rel="noopener">${playText()}</a>`;
+const S = () => sessionStorage;
+const playBtn = (g) => `<a class="btn" data-play="${esc(g.play)}" href="${DL}" target="_blank" rel="noopener">Join Discord to play for free</a>`;
 document.addEventListener('click', (e) => {
-  const b = e.target.closest('[data-play]'); if (!b || been) return;
-  been = true; mem(L, 'sm-discord', '1'); mem(S, 'sm-play', Date.now() + ' ' + b.dataset.play);
-  setTimeout(() => { $$('[data-play]').forEach((a) => { a.href = a.dataset.play; a.textContent = playText(); }); $$('.pfh').forEach((a) => { a.textContent = hintText(); }); }, 50);
+  const b = e.target.closest('[data-play]'); if (b) mem(S, 'sm-play', Date.now() + ' ' + b.dataset.play);
 });
 const cameBack = () => {
   const [t, u] = (mem(S, 'sm-play') || '').split(' '); if (!u) return;
@@ -841,7 +836,7 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) came
 addEventListener('pageshow', (e) => { const n = performance.getEntriesByType('navigation')[0]; if (e.persisted || (n && n.type === 'back_forward')) cameBack(); });
 // top: the three newest games
 const tile = (g, big) => `<button type="button" class="g1b${red(g)}" data-open="${esc(slug(g))}">${pic(g, 1)}<span class="bd"><span class="nm">${esc(g.t)}${mark(g)}${label(g)}</span>${big ? `<span class="ho">${esc(g.hook || g.d)}</span>` : ''}</span></button>`;
-const slot = (g, big) => g.play ? `<div class="pfw${red(g)}">${tile(g, big)}<div class="pfb">${playBtn(g)}${big ? `<small class="pfh">${hintText()}</small>` : ''}</div></div>` : tile(g, big);
+const slot = (g, big) => g.play ? `<div class="pfw${red(g)}">${tile(g, big)}<div class="pfb">${playBtn(g)}${big ? `<small class="pfh">Discord opens first. Join, come back here, and the game opens.</small>` : ''}</div></div>` : tile(g, big);
 $1('#n0').innerHTML = slot(NEWS[0], 1); $1('#n12').innerHTML = NEWS.slice(1).map((g) => slot(g)).join('');
 videos($1('.news'));
 // examples: this gift does that in one of the new games [gift, picture, which new game, which of its effects]
