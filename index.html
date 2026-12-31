@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="google-site-verification" content="YdViNmEPJjmP_SHf-bMa9aNrRiQS5FILifFVNvhCMv4" />
 <title>Free TikTok LIVE Interactive Games &amp; Gift Mods | SuperMax</title>
-<meta name="claude:search" content="Marketing website for SuperMax, a Windows app that lets TikTok LIVE viewers control PC games with gifts, likes and follows. Dark neon landing page with glowing RGB buttons, glass feature cards, setup steps, a grid of 32 supported games, a free download through Discord and FAQ.">
-<meta name="description" content="Let TikTok LIVE viewers control your PC games with gifts, likes and follows. Free PC app with 32 interactive games, overlays, gift sounds, text to speech and song requests.">
+<meta name="claude:search" content="Marketing website for SuperMax, a Windows app that lets TikTok LIVE viewers control PC games with gifts, likes and follows. Dark neon landing page with glowing RGB buttons, glass feature cards, setup steps, a grid of 33 supported games, a free download through Discord and FAQ.">
+<meta name="description" content="Let TikTok LIVE viewers control your PC games with gifts, likes and follows. Free PC app with 33 interactive games, overlays, gift sounds, text to speech and song requests.">
 <meta name="keywords" content="TikTok LIVE games, TikTok LIVE interactive games, TikTok gift games, TikTok LIVE game mods, games viewers control with gifts, TikTok LIVE app for PC, TikTok LIVE overlays, TikTok LIVE text to speech, TikTok LIVE gift sounds, TikTok LIVE song requests, SuperMax">
 <link rel="canonical" href="https://getsupermax.github.io/">
 <link rel="icon" type="image/png" href="img/icon.png">
@@ -575,7 +575,7 @@ if (document.documentElement.classList.contains('xmas') && !matchMedia('(prefers
 </div>
 
 <div class="pad" id="games">
-  <div class="sech"><div><h2>32 games your viewers can control</h2><p>Scroll through the big cards, or pick a game from the list.</p></div><div class="chips" id="chips" role="group" aria-label="Which games to show"></div></div>
+  <div class="sech"><div><h2>33 games your viewers can control</h2><p>Scroll through the big cards, or pick a game from the list.</p></div><div class="chips" id="chips" role="group" aria-label="Which games to show"></div></div>
   <div class="lib"><div class="list" id="list"></div><div class="cards" id="cards" tabindex="0" aria-label="Games"></div></div>
   <p class="how"><a class="tl" href="tiktok-live-games.html">How TikTok LIVE games work, with every game explained</a></p>
 </div>
@@ -614,7 +614,7 @@ if (document.documentElement.classList.contains('xmas') && !matchMedia('(prefers
   <div class="card price pfree">
     <div class="amt">$0</div>
     <ul>
-      <li>31 interactive games for free (Beat Bounce is $15 once)</li>
+      <li>32 interactive games for free (Beat Bounce is $15 once)</li>
       <li>Map any gift, like, follow or share to any game effect</li>
       <li>One-click mod installs and automatic mod updates</li>
       <li>Text to speech with 39 very different voices</li>
@@ -645,6 +645,15 @@ if (document.documentElement.classList.contains('xmas') && !matchMedia('(prefers
 // top:1 = also on the front page while it is still coming soon (it says COMING SOON there); take soon:1 and top:1 away when it opens.
 // play: = address of the original game. Every free game that is not on Steam gets it: it makes the "Join Discord to play for free" button.
 const GAMES = [
+ {t:"Little Acre", id:"little-acre", play:"https://ai-game.io/games/little-acre", c:"img/littleacre.jpg", h:[95,15], web:1, d:"Drive a red riding mower around a tiny planet and cut every last bit of grass, while chat grows it back and leaves wooden signs with their names.",
+  seo:["Little Acre: Play the Game or the TikTok LIVE Mod | SuperMax", "Little Acre is a calm mowing game on a tiny planet. Play it for free, or let your TikTok LIVE viewers grow the grass back, mow it or lock you in jail with gifts."],
+  fx:["Add grass","Remove grass","Grow the whole lawn","Cut the whole lawn","Name signs","Jail","Reset","Save"],
+  hook:"Mow the whole planet before your chat grows it back. Every gift adds or removes an exact piece of lawn, and a wooden sign with the viewer's name shows where.",
+  praise:"You are at 99.9% done, one last strip is left, and then a viewer sends one gift and the whole planet is long grass again.",
+  about:["In Little Acre you sit on a red riding mower on a planet so small that you can drive all the way around it. Mow past the shed, the big tree and the little white house until no long grass is left.",
+   "With the SuperMax mod the number at the top shows how much of the planet is done. At 100% a 15 second countdown starts. If a gift adds grass, it stops and you mow on. If it runs out, you win and the lawn grows back for a new round.",
+   "The original game is made by Thomas Ricouard. SuperMax adds the part your TikTok LIVE viewers control."],
+  list:[["Add grass","Exactly that many square meters grow back, starting right in front of your mower."],["Remove grass","Exactly that many square meters are mowed for you."],["Name signs","A wooden farm sign with the viewer's name stands where they changed the lawn, until that spot is mowed or the grass is back."],["Grow the whole lawn back","The whole planet is long grass again."],["Cut the whole lawn","The whole planet is mowed at once."],["Jail","A cage drops over your mower with the gifter's name. More gifts add time."],["Reset and Save","A timer runs, and at zero the whole lawn grows back, unless someone saves you."]]},
  {t:"One-Peel Egg", id:"one-peel-egg", soon:1, top:1, play:"https://muki.hitorikoubou.com/", c:"img/onepeelegg.jpg", h:[32,45], web:1, d:"Peel a boiled egg piece by piece with tweezers without tearing the white, while chat grows the shell back and shoots the egg up like a rocket.",
   seo:["One-Peel Egg: Play the Game or the TikTok LIVE Mod | SuperMax", "One-Peel Egg is a calm egg peeling game. Play it for free, or let your TikTok LIVE viewers grow the shell back, tear the egg and launch it like a rocket with gifts."],
   fx:["Add shell","Giant shell","Tear the egg","The whole shell grows back","Auto tweezers","Egg rocket","Jail","Reset"],
@@ -654,15 +663,6 @@ const GAMES = [
    "With the SuperMax mod the big number at the top shows how much shell is left. Pull off the last piece and a 15 second countdown starts. If a gift adds more shell, it stops and you go on. If it runs out, you win, the egg turns gold and you get a new one.",
    "The original game is made by Kotsulab in Japan. SuperMax adds the part your TikTok LIVE viewers control."],
   list:[["Add and peel off shell","Exactly that many pieces of shell grow back on the egg or come off by themselves."],["Giant shell","A thick, dark piece with the gifter's name and picture that needs many pulls."],["Tear the egg","A chunk of egg white comes off with the shell, so the egg gets less clean."],["The whole shell grows back","All the shell is on again and has to come off once more."],["One more egg","Another egg waits for you before you can win."],["Egg rocket","The egg flies up like a rocket and lands on the plate again."],["Auto tweezers","The tweezers peel by themselves."],["Golden and slippery tweezers","Every pull takes the shell around it too, or the shell slips away."],["Super glue","The shell sticks and comes loose much slower."],["Tiny and giant egg","The egg shrinks and is hard to hit, or grows big and easy to hit."],["Shake, spin and upside down","The egg shakes or keeps turning, or the whole table is upside down."],["Yolk and chicks","Splashes of yolk cover the screen, or chicks run across it."],["Blurry and lights out","It gets hard to see what you are doing."],["Jail","The egg is locked in a cage. More gifts add time, and another gift opens it."],["Reset and Save","The egg blows up and you start again with a new one, unless someone saves you."]]},
- {t:"Little Acre", id:"little-acre", soon:1, top:1, play:"https://ai-game.io/games/little-acre", c:"img/littleacre.jpg", h:[95,15], web:1, d:"Drive a red riding mower around a tiny planet and cut every last bit of grass, while chat grows it back and leaves wooden signs with their names.",
-  seo:["Little Acre: Play the Game or the TikTok LIVE Mod | SuperMax", "Little Acre is a calm mowing game on a tiny planet. Play it for free, or let your TikTok LIVE viewers grow the grass back, mow it or lock you in jail with gifts."],
-  fx:["Add grass","Remove grass","Grow the whole lawn","Cut the whole lawn","Name signs","Jail","Reset","Save"],
-  hook:"Mow the whole planet before your chat grows it back. Every gift adds or removes an exact piece of lawn, and a wooden sign with the viewer's name shows where.",
-  praise:"You are at 99.9% done, one last strip is left, and then a viewer sends one gift and the whole planet is long grass again.",
-  about:["In Little Acre you sit on a red riding mower on a planet so small that you can drive all the way around it. Mow past the shed, the big tree and the little white house until no long grass is left.",
-   "With the SuperMax mod the number at the top shows how much of the planet is done. At 100% a 15 second countdown starts. If a gift adds grass, it stops and you mow on. If it runs out, you win and the lawn grows back for a new round.",
-   "The original game is made by Thomas Ricouard. SuperMax adds the part your TikTok LIVE viewers control."],
-  list:[["Add grass","Exactly that many square meters grow back, starting right in front of your mower."],["Remove grass","Exactly that many square meters are mowed for you."],["Name signs","A wooden farm sign with the viewer's name stands where they changed the lawn, until that spot is mowed or the grass is back."],["Grow the whole lawn back","The whole planet is long grass again."],["Cut the whole lawn","The whole planet is mowed at once."],["Jail","A cage drops over your mower with the gifter's name. More gifts add time."],["Reset and Save","A timer runs, and at zero the whole lawn grows back, unless someone saves you."]]},
  {t:"One Peel Mandarin", id:"one-peel-mandarin", soon:1, top:1, play:"https://mikan.hitorikoubou.com/", c:"img/mandarin.jpg", h:[28,130], web:1, d:"Peel a mandarin in one piece and pull off every white thread with tweezers, while chat grows more threads, tears the peel and puts it back on.",
   seo:["One Peel Mandarin: Play the Game or the TikTok LIVE Mod | SuperMax", "One Peel Mandarin is a calm mandarin peeling game. Play it for free, or let your TikTok LIVE viewers add threads, tear the peel and shake the table with gifts."],
   fx:["Add threads","Giant thread","Tear the peel","The peel grows back","Auto tweezers","Fruit flies","Jail","Reset"],
